@@ -1,8 +1,8 @@
-import { useState, useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { ArrowRight, Send } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
 import AnimatedText from "./AnimatedText";
 import FadeIn from "./FadeIn";
+import GradientHoverText from "./GradientHoverText";
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -12,58 +12,64 @@ const ContactSection = () => {
     message: "",
   });
 
-  const lineRef = useRef(null);
-  const lineInView = useInView(lineRef, { once: true, margin: "-100px" });
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Form submission logic
     console.log("Form submitted:", formData);
     setFormData({ name: "", email: "", subject: "", message: "" });
   };
 
   return (
-    <section id="contact" className="section-padding section-spacing bg-secondary">
+    <section id="contact" className="section-padding section-spacing relative overflow-hidden">
+      {/* Background gradient accent */}
+      <div className="absolute top-0 left-0 w-full h-px"
+        style={{ background: "linear-gradient(90deg, transparent, #4F04B7, #FF5900, transparent)" }}
+      />
+      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full opacity-[0.04]"
+        style={{ background: "radial-gradient(circle, #4F04B7, transparent)" }}
+      />
+
       <div className="max-w-7xl mx-auto">
         <FadeIn>
           <span className="editorial-label mb-4 block">Contact</span>
         </FadeIn>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
-          {/* Left side - headline */}
+          {/* Left side */}
           <div className="md:col-span-5">
             <AnimatedText
               as="h2"
-              className="text-4xl md:text-5xl lg:text-6xl font-display leading-[1.1] mb-8"
+              className="text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-[1.1] mb-8"
               delay={0.1}
             >
               Let's Create Together
             </AnimatedText>
 
             <FadeIn delay={0.3}>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-10 max-w-sm">
-                Whether it's a wedding, a brand shoot, or a cinematic project — 
-                I'd love to hear about your vision. Let's turn it into something beautiful.
-              </p>
+              <GradientHoverText
+                as="p"
+                className="text-sm text-muted-foreground leading-relaxed mb-10 max-w-sm"
+              >
+                Whether it's event coverage, a brand shoot, or a cinematic project — I'd love to hear about your vision. Let's turn it into something extraordinary.
+              </GradientHoverText>
             </FadeIn>
 
             <FadeIn delay={0.4}>
               <div className="space-y-4">
                 <div>
-                  <span className="editorial-label block mb-1">Email</span>
-                  <a href="mailto:hello@arialens.com" className="text-sm font-body hover:text-accent transition-colors">
-                    hello@arialens.com
+                  <span className="editorial-label block mb-1">Phone</span>
+                  <a href="tel:+918762522830" className="text-sm font-body hover:text-accent transition-colors">
+                    +91 87625 22830
                   </a>
                 </div>
                 <div>
-                  <span className="editorial-label block mb-1">Instagram</span>
-                  <a href="#" className="text-sm font-body hover:text-accent transition-colors">
-                    @arialens.studio
+                  <span className="editorial-label block mb-1">Email</span>
+                  <a href="mailto:suveerah04@gmail.com" className="text-sm font-body hover:text-accent transition-colors">
+                    suveerah04@gmail.com
                   </a>
                 </div>
                 <div>
                   <span className="editorial-label block mb-1">Location</span>
-                  <p className="text-sm font-body">New York, NY</p>
+                  <p className="text-sm font-body">Gundibail, Udupi — 576102</p>
                 </div>
               </div>
             </FadeIn>
@@ -81,7 +87,14 @@ const ContactSection = () => {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full bg-transparent border-b border-border py-3 text-sm font-body 
-                                 focus:outline-none focus:border-foreground transition-colors placeholder:text-muted-foreground/50"
+                                 focus:outline-none transition-colors placeholder:text-muted-foreground/50"
+                      style={{ borderImage: "linear-gradient(90deg, hsl(var(--border)), hsl(var(--border))) 1" }}
+                      onFocus={(e) => {
+                        (e.target as HTMLElement).style.borderImage = "linear-gradient(90deg, #4F04B7, #FF5900) 1";
+                      }}
+                      onBlur={(e) => {
+                        (e.target as HTMLElement).style.borderImage = "linear-gradient(90deg, hsl(var(--border)), hsl(var(--border))) 1";
+                      }}
                       placeholder="Your name"
                       required
                     />
@@ -93,7 +106,14 @@ const ContactSection = () => {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className="w-full bg-transparent border-b border-border py-3 text-sm font-body 
-                                 focus:outline-none focus:border-foreground transition-colors placeholder:text-muted-foreground/50"
+                                 focus:outline-none transition-colors placeholder:text-muted-foreground/50"
+                      style={{ borderImage: "linear-gradient(90deg, hsl(var(--border)), hsl(var(--border))) 1" }}
+                      onFocus={(e) => {
+                        (e.target as HTMLElement).style.borderImage = "linear-gradient(90deg, #4F04B7, #FF5900) 1";
+                      }}
+                      onBlur={(e) => {
+                        (e.target as HTMLElement).style.borderImage = "linear-gradient(90deg, hsl(var(--border)), hsl(var(--border))) 1";
+                      }}
                       placeholder="your@email.com"
                       required
                     />
@@ -107,7 +127,14 @@ const ContactSection = () => {
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     className="w-full bg-transparent border-b border-border py-3 text-sm font-body 
-                               focus:outline-none focus:border-foreground transition-colors placeholder:text-muted-foreground/50"
+                               focus:outline-none transition-colors placeholder:text-muted-foreground/50"
+                    style={{ borderImage: "linear-gradient(90deg, hsl(var(--border)), hsl(var(--border))) 1" }}
+                    onFocus={(e) => {
+                      (e.target as HTMLElement).style.borderImage = "linear-gradient(90deg, #4F04B7, #FF5900) 1";
+                    }}
+                    onBlur={(e) => {
+                      (e.target as HTMLElement).style.borderImage = "linear-gradient(90deg, hsl(var(--border)), hsl(var(--border))) 1";
+                    }}
                     placeholder="What's this about?"
                     required
                   />
@@ -120,7 +147,14 @@ const ContactSection = () => {
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     rows={4}
                     className="w-full bg-transparent border-b border-border py-3 text-sm font-body resize-none
-                               focus:outline-none focus:border-foreground transition-colors placeholder:text-muted-foreground/50"
+                               focus:outline-none transition-colors placeholder:text-muted-foreground/50"
+                    style={{ borderImage: "linear-gradient(90deg, hsl(var(--border)), hsl(var(--border))) 1" }}
+                    onFocus={(e) => {
+                      (e.target as HTMLElement).style.borderImage = "linear-gradient(90deg, #4F04B7, #FF5900) 1";
+                    }}
+                    onBlur={(e) => {
+                      (e.target as HTMLElement).style.borderImage = "linear-gradient(90deg, hsl(var(--border)), hsl(var(--border))) 1";
+                    }}
                     placeholder="Tell me about your project..."
                     required
                   />
@@ -128,8 +162,9 @@ const ContactSection = () => {
 
                 <button
                   type="submit"
-                  className="group flex items-center gap-3 mt-4 font-body text-sm tracking-[0.15em] uppercase 
-                             hover:gap-5 transition-all duration-300"
+                  className="group flex items-center gap-3 mt-4 px-6 py-3 rounded-full text-sm font-body font-medium
+                             text-white hover:gap-5 transition-all duration-300 hover:shadow-[0_0_30px_rgba(79,4,183,0.4)]"
+                  style={{ background: "linear-gradient(135deg, #4F04B7, #FF5900)" }}
                 >
                   Send Message
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

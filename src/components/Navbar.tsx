@@ -13,6 +13,7 @@ const Navbar = () => {
 
   const navItems = [
     { label: "Portfolio", href: "#portfolio" },
+    { label: "Experience", href: "#experience" },
     { label: "About", href: "#about" },
     { label: "Contact", href: "#contact" },
   ];
@@ -31,16 +32,17 @@ const Navbar = () => {
         transition={{ duration: 0.6, delay: 0.2 }}
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
           scrolled 
-            ? "bg-background/80 backdrop-blur-md border-b border-border" 
+            ? "backdrop-blur-xl border-b border-border" 
             : "bg-transparent"
         }`}
+        style={scrolled ? { backgroundColor: "rgba(10, 10, 10, 0.8)" } : {}}
       >
         <div className="section-padding flex items-center justify-between h-16 md:h-20">
           <button 
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="font-display text-lg md:text-xl tracking-wide"
+            className="font-display text-lg md:text-xl font-bold tracking-wide gradient-text"
           >
-            ARIA LENS
+            SUVEERA
           </button>
 
           {/* Desktop nav */}
@@ -85,7 +87,8 @@ const Navbar = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-30 bg-background flex flex-col items-center justify-center gap-10"
+            className="fixed inset-0 z-30 flex flex-col items-center justify-center gap-10"
+            style={{ backgroundColor: "rgba(10, 10, 10, 0.95)", backdropFilter: "blur(20px)" }}
           >
             {navItems.map((item, i) => (
               <motion.button
@@ -95,7 +98,7 @@ const Navbar = () => {
                 exit={{ opacity: 0, y: 20 }}
                 transition={{ delay: i * 0.1 }}
                 onClick={() => scrollTo(item.href)}
-                className="font-display text-3xl tracking-wide"
+                className="font-display text-3xl tracking-wide font-bold gradient-text"
               >
                 {item.label}
               </motion.button>

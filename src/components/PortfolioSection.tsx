@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { ArrowRight, Play } from "lucide-react";
+import { Play } from "lucide-react";
 import AnimatedText from "./AnimatedText";
 import FadeIn from "./FadeIn";
 import Lightbox from "./Lightbox";
@@ -23,7 +23,6 @@ interface PortfolioItem {
   title: string;
   type: "photo" | "video";
   videoSrc?: string;
-  aspect: "portrait" | "landscape" | "square";
 }
 
 const portfolioItems: PortfolioItem[] = [
@@ -34,7 +33,6 @@ const portfolioItems: PortfolioItem[] = [
     category: "Portrait",
     title: "Golden Hour",
     type: "photo",
-    aspect: "portrait",
   },
   {
     id: 2,
@@ -43,7 +41,6 @@ const portfolioItems: PortfolioItem[] = [
     category: "Landscape",
     title: "Morning Mist",
     type: "photo",
-    aspect: "landscape",
   },
   {
     id: 3,
@@ -52,7 +49,6 @@ const portfolioItems: PortfolioItem[] = [
     category: "Product",
     title: "Essence",
     type: "photo",
-    aspect: "portrait",
   },
   {
     id: 4,
@@ -62,7 +58,6 @@ const portfolioItems: PortfolioItem[] = [
     title: "Silhouette",
     type: "video",
     videoSrc: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-    aspect: "landscape",
   },
   {
     id: 5,
@@ -71,7 +66,6 @@ const portfolioItems: PortfolioItem[] = [
     category: "Architecture",
     title: "Urban Light",
     type: "photo",
-    aspect: "landscape",
   },
   {
     id: 6,
@@ -80,7 +74,6 @@ const portfolioItems: PortfolioItem[] = [
     category: "Wedding",
     title: "Garden Ceremony",
     type: "photo",
-    aspect: "portrait",
   },
   {
     id: 7,
@@ -90,7 +83,6 @@ const portfolioItems: PortfolioItem[] = [
     title: "Coastal Drift",
     type: "video",
     videoSrc: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-    aspect: "landscape",
   },
   {
     id: 8,
@@ -99,7 +91,6 @@ const portfolioItems: PortfolioItem[] = [
     category: "Product",
     title: "Morning Ritual",
     type: "photo",
-    aspect: "landscape",
   },
 ];
 
@@ -137,8 +128,13 @@ const PortfolioSection = () => {
       <section
         id="portfolio"
         ref={sectionRef}
-        className="section-padding section-spacing"
+        className="section-padding section-spacing relative overflow-hidden"
       >
+        {/* Background accent */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full opacity-[0.02]"
+          style={{ background: "radial-gradient(circle, #4F04B7, #FF5900, transparent)" }}
+        />
+
         {/* Section header */}
         <div className="max-w-7xl mx-auto mb-16 md:mb-24">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
@@ -148,7 +144,7 @@ const PortfolioSection = () => {
               </FadeIn>
               <AnimatedText
                 as="h2"
-                className="text-4xl md:text-5xl lg:text-6xl font-display leading-[1.1]"
+                className="text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-[1.1]"
                 delay={0.1}
               >
                 Selected Works
@@ -157,18 +153,23 @@ const PortfolioSection = () => {
 
             {/* Filter tabs */}
             <FadeIn delay={0.3}>
-              <div className="flex items-center gap-6">
+              <div className="flex items-center gap-1 p-1 rounded-full" style={{ background: "rgba(255,255,255,0.05)" }}>
                 {(["all", "photo", "video"] as const).map((f) => (
                   <button
                     key={f}
                     onClick={() => setFilter(f)}
-                    className={`editorial-label transition-colors duration-300 ${
+                    className={`px-5 py-2 rounded-full text-xs tracking-[0.15em] uppercase font-body font-medium transition-all duration-300 ${
                       filter === f
-                        ? "text-foreground"
-                        : "text-muted-foreground hover:text-foreground/60"
+                        ? "text-white shadow-lg"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}
+                    style={
+                      filter === f
+                        ? { background: "linear-gradient(135deg, #4F04B7, #FF5900)" }
+                        : {}
+                    }
                   >
-                    {f === "all" ? "All" : f === "photo" ? "Photography" : "Videography"}
+                    {f === "all" ? "All" : f === "photo" ? "Photo" : "Video"}
                   </button>
                 ))}
               </div>
@@ -180,13 +181,14 @@ const PortfolioSection = () => {
             initial={{ scaleX: 0 }}
             animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
             transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
-            className="w-full h-px bg-border mt-8 origin-left"
+            className="w-full h-px mt-8 origin-left"
+            style={{ background: "linear-gradient(90deg, #4F04B7, #FF5900, transparent)" }}
           />
         </div>
 
-        {/* Creative masonry grid */}
+        {/* Clean grid - uniform sizing */}
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {filteredItems.map((item, index) => (
               <PortfolioGridItem
                 key={item.id}
@@ -216,47 +218,36 @@ interface PortfolioGridItemProps {
   onClick: () => void;
 }
 
-const gridSpans = [
-  "md:col-span-5 md:row-span-2",   // portrait - tall
-  "md:col-span-7",                   // landscape - wide
-  "md:col-span-4 md:row-span-2",   // portrait - tall
-  "md:col-span-8",                   // landscape - wide
-  "md:col-span-7",                   // landscape - wide
-  "md:col-span-5 md:row-span-2",   // portrait - tall
-  "md:col-span-8",                   // landscape - wide
-  "md:col-span-4",                   // square-ish
-];
-
 const PortfolioGridItem = ({ item, index, onClick }: PortfolioGridItemProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
-
-  const heightClass = item.aspect === "portrait" ? "h-[500px] md:h-[600px]" : "h-[300px] md:h-[350px]";
-  const spanClass = gridSpans[index % gridSpans.length];
 
   return (
     <motion.div
       ref={ref}
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-      transition={{ duration: 0.7, delay: index * 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className={`portfolio-grid-item group relative ${heightClass} ${spanClass}`}
+      transition={{ duration: 0.7, delay: index * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
+      className="portfolio-grid-item group relative aspect-[4/3] rounded-lg"
       onClick={onClick}
     >
       <img
         src={item.src}
         alt={item.alt}
-        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 rounded-lg"
         loading="lazy"
       />
 
-      {/* Hover overlay */}
-      <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/30 transition-colors duration-500 flex items-end p-6">
-        <div className="translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-          <span className="editorial-label text-primary-foreground block mb-1">
+      {/* Hover overlay with gradient */}
+      <div 
+        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end p-5 rounded-lg"
+        style={{ background: "linear-gradient(180deg, transparent 40%, rgba(79,4,183,0.6) 70%, rgba(0,0,0,0.8) 100%)" }}
+      >
+        <div className="translate-y-3 group-hover:translate-y-0 transition-transform duration-500">
+          <span className="text-[10px] tracking-[0.3em] uppercase text-white/70 font-body font-medium block mb-1">
             {item.category}
           </span>
-          <h3 className="font-display text-xl text-primary-foreground">
+          <h3 className="font-display text-lg text-white font-bold">
             {item.title}
           </h3>
         </div>
@@ -265,16 +256,19 @@ const PortfolioGridItem = ({ item, index, onClick }: PortfolioGridItemProps) => 
       {/* Video play icon */}
       {item.type === "video" && (
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="w-16 h-16 rounded-full bg-background/20 backdrop-blur-sm flex items-center justify-center 
-                          group-hover:bg-background/40 transition-all duration-300 group-hover:scale-110">
-            <Play className="w-6 h-6 text-primary-foreground ml-1" fill="currentColor" />
+          <div 
+            className="w-14 h-14 rounded-full flex items-center justify-center backdrop-blur-sm
+                        group-hover:scale-110 transition-all duration-300"
+            style={{ background: "linear-gradient(135deg, rgba(79,4,183,0.6), rgba(255,89,0,0.6))" }}
+          >
+            <Play className="w-5 h-5 text-white ml-0.5" fill="currentColor" />
           </div>
         </div>
       )}
 
       {/* Number tag */}
-      <div className="absolute top-4 right-4">
-        <span className="editorial-number text-primary-foreground/70">
+      <div className="absolute top-3 right-3">
+        <span className="text-[10px] tracking-[0.2em] text-white/50 font-body tabular-nums">
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>

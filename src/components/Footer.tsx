@@ -7,14 +7,19 @@ const Footer = () => {
   const isInView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
-    <footer ref={ref} className="section-padding py-12 border-t border-border">
+    <footer ref={ref} className="section-padding py-12 relative">
+      {/* Top gradient border */}
+      <div className="absolute top-0 left-0 w-full h-px"
+        style={{ background: "linear-gradient(90deg, transparent, #4F04B7, #FF5900, transparent)" }}
+      />
+
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-12">
           <FadeIn delay={0.1}>
             <div>
               <span className="editorial-label block mb-2">Email</span>
-              <a href="mailto:hello@arialens.com" className="text-sm font-body hover:text-accent transition-colors">
-                hello@arialens.com
+              <a href="mailto:suveerah04@gmail.com" className="text-sm font-body hover:text-accent transition-colors">
+                suveerah04@gmail.com
               </a>
             </div>
           </FadeIn>
@@ -24,7 +29,7 @@ const Footer = () => {
               <span className="editorial-label block mb-2">Social</span>
               <div className="flex gap-4">
                 <a href="#" className="text-sm font-body hover:text-accent transition-colors">Instagram</a>
-                <a href="#" className="text-sm font-body hover:text-accent transition-colors">Vimeo</a>
+                <a href="#" className="text-sm font-body hover:text-accent transition-colors">YouTube</a>
                 <a href="#" className="text-sm font-body hover:text-accent transition-colors">Behance</a>
               </div>
             </div>
@@ -33,7 +38,7 @@ const Footer = () => {
           <FadeIn delay={0.3}>
             <div>
               <span className="editorial-label block mb-2">Location</span>
-              <p className="text-sm font-body">New York, NY, United States</p>
+              <p className="text-sm font-body">Gundibail, Udupi, India</p>
             </div>
           </FadeIn>
         </div>
@@ -43,16 +48,17 @@ const Footer = () => {
           initial={{ scaleX: 0 }}
           animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="w-full h-px bg-border mb-6 origin-left"
+          className="w-full h-px mb-6 origin-left"
+          style={{ background: "linear-gradient(90deg, #4F04B7, #FF5900, transparent)" }}
         />
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-muted-foreground font-body">
-            © {new Date().getFullYear()} Aria Lens. All rights reserved.
+            © {new Date().getFullYear()} Suveera Harikrishnan. All rights reserved.
           </p>
           <button 
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="editorial-label text-[10px] hover:text-foreground transition-colors cursor-pointer"
+            className="editorial-label text-[10px] hover:text-foreground transition-colors cursor-pointer gradient-text"
           >
             Back to top ↑
           </button>
