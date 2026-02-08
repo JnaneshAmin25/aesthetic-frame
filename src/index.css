@@ -114,11 +114,7 @@
   }
 
   .portfolio-grid-item {
-    @apply overflow-hidden cursor-pointer group;
-  }
-
-  .portfolio-grid-item img {
-    @apply w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105;
+    @apply overflow-hidden cursor-pointer;
   }
 
   .lightbox-overlay {
