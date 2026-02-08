@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import AnimatedText from "./AnimatedText";
 import FadeIn from "./FadeIn";
-import GradientHoverText from "./GradientHoverText";
+
 import { Briefcase } from "lucide-react";
 
 interface Experience {
@@ -62,12 +62,9 @@ const ExperienceSection = () => {
         </AnimatedText>
 
         <FadeIn delay={0.2}>
-          <GradientHoverText
-            as="p"
-            className="text-sm md:text-base text-muted-foreground leading-relaxed mb-16 max-w-2xl"
-          >
+          <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-16 max-w-2xl">
             Passionate about visual storytelling, brand films, social media content, and event coverage. Always focused on delivering high-quality visuals with a strong creative impact.
-          </GradientHoverText>
+          </p>
         </FadeIn>
 
         {/* Divider */}
