@@ -1,6 +1,6 @@
 import AnimatedText from "./AnimatedText";
 import FadeIn from "./FadeIn";
-import GradientHoverText from "./GradientHoverText";
+
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import aboutPortrait from "@/assets/about-portrait.jpg";
@@ -68,12 +68,9 @@ const AboutSection = () => {
           <div className="md:col-span-8 md:pl-8 flex flex-col justify-between">
             <div>
               <FadeIn delay={0.3}>
-                <GradientHoverText
-                  as="p"
-                  className="text-sm text-muted-foreground leading-relaxed mb-8 max-w-sm"
-                >
+                <p className="text-sm text-muted-foreground leading-relaxed mb-8 max-w-sm">
                   Creative and detail-oriented freelance videographer, photographer, and video editor with hands-on experience in shooting, editing, and post-production.
-                </GradientHoverText>
+                </p>
               </FadeIn>
 
               <FadeIn delay={0.4}>
@@ -85,12 +82,9 @@ const AboutSection = () => {
             </div>
 
             <FadeIn delay={0.5}>
-              <GradientHoverText
-                as="p"
-                className="text-sm text-muted-foreground leading-relaxed max-w-lg"
-              >
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-lg">
                 Always focused on delivering high-quality visuals with a strong creative impact. My work spans across event coverage, product shoots, portraits, promotional videos, reels, posters, and motion graphics for digital platforms. I coordinate directly with clients to understand their vision and deliver on time.
-              </GradientHoverText>
+              </p>
             </FadeIn>
 
             {/* Education */}
