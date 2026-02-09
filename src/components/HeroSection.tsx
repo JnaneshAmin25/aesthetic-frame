@@ -20,7 +20,7 @@ const HeroSection = () => {
             {/* Editorial label */}
             <FadeIn delay={0.4}>
               <span className="editorial-label">
-                Videographer · Photographer · Editor
+                Videographer · Photographer · Editor · Designer
               </span>
             </FadeIn>
 
