@@ -5,7 +5,7 @@ import cartoonAvatar from "@/assets/cartoon-avatar.png";
 
 const HeroSection = () => {
   return (
-    <header className="relative h-dvh flex flex-col justify-center section-padding pt-24 overflow-hidden">
+    <header className="relative min-h-dvh flex flex-col justify-center section-padding pt-24 overflow-hidden">
       {/* Background dark with subtle gradient */}
       <div className="absolute inset-0 z-0 bg-background">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(79,4,183,0.08)_0%,_transparent_50%)]" />
