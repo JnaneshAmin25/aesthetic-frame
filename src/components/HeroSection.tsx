@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import AnimatedText from "./AnimatedText";
 import FadeIn from "./FadeIn";
 import cartoonAvatar from "@/assets/cartoon-avatar.png";
+import OrbitIcons from "./ui/OrbitIcons";
 
 const HeroSection = () => {
   return (
@@ -76,22 +77,27 @@ const HeroSection = () => {
 
           {/* Right */}
           <FadeIn delay={0.6} direction="right" className="relative flex justify-center lg:justify-end">
-            <div className="relative">
-              {/* Glow background */}
-              <div className="absolute inset-0 -inset-x-16 -inset-y-16 z-0">
-                <div 
+            <div className=" relative w-[280px] sm:w-[340px] md:w-[420px] lg:w-[520px] xl:w-[620px] aspect-square">
+              {/* Rings + Icons */}
+              <OrbitIcons />
+
+              {/* Glow */}
+              <div className="absolute inset-0 -z-10">
+                <div
                   className="w-full h-full rounded-full"
                   style={{
-                    background: "radial-gradient(circle, rgba(79,4,183,0.4) 0%, rgba(255,89,0,0.25) 40%, transparent 70%)",
+                    background:
+                      "radial-gradient(circle, rgba(79,4,183,0.35) 0%, rgba(255,89,0,0.25) 40%, transparent 70%)",
                     filter: "blur(80px)",
                   }}
                 />
               </div>
-              {/* Avatar image */}
+
+              {/* Avatar */}
               <motion.img
                 src={cartoonAvatar}
-                alt="Suveera Harikrishnan - Creative Videographer"
-                className="relative z-10 w-[360px] sm:w-[420px] md:w-[520px] lg:w-[620px] xl:w-[700px] h-auto drop-shadow-2xl"
+                alt="Suveera Harikrishnan"
+                className="relative mt-20 z-10 w-full h-auto drop-shadow-2xl"
               />
             </div>
           </FadeIn>

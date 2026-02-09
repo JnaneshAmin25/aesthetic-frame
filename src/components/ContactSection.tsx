@@ -24,9 +24,9 @@ const ContactSection = () => {
       <div className="absolute top-0 left-0 w-full h-px"
         style={{ background: "linear-gradient(90deg, transparent, #4F04B7, #FF5900, transparent)" }}
       />
-      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full opacity-[0.04]"
+      {/* <div className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full opacity-[0.04]"
         style={{ background: "radial-gradient(circle, #4F04B7, transparent)" }}
-      />
+      /> */}
 
       <div className="max-w-7xl mx-auto">
         <FadeIn>
@@ -45,12 +45,9 @@ const ContactSection = () => {
             </AnimatedText>
 
             <FadeIn delay={0.3}>
-              <GradientHoverText
-                as="p"
-                className="text-sm text-muted-foreground leading-relaxed mb-10 max-w-sm"
-              >
+              <p className="text-sm text-muted-foreground leading-relaxed mb-10 max-w-sm">
                 Whether it's event coverage, a brand shoot, or a cinematic project — I'd love to hear about your vision. Let's turn it into something extraordinary.
-              </GradientHoverText>
+              </p>
             </FadeIn>
 
             <FadeIn delay={0.4}>

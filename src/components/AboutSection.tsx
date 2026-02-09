@@ -12,9 +12,9 @@ const AboutSection = () => {
   return (
     <section id="about" className="section-padding section-spacing relative overflow-hidden">
       {/* Background accent */}
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full opacity-[0.04]"
+      {/* <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full opacity-[0.04]"
         style={{ background: "radial-gradient(circle, #FF5900, transparent)" }}
-      />
+      /> */}
 
       <div className="max-w-7xl mx-auto">
         {/* Section label */}
@@ -112,6 +112,43 @@ const AboutSection = () => {
                 </div>
               </div>
             </FadeIn> */}
+
+            {/* Hobbies section */}
+            <FadeIn delay={0.3}>
+              <div className="mt-20">
+                <h3 className="font-display text-xl md:text-2xl font-bold mb-8">Hobbies</h3>
+                <div className="flex flex-wrap gap-3">
+                  {[
+                    "Chende",
+                    "Nasik band",
+                    "Panchavadya",
+                    "Dance",
+                    "Drama",
+                    "Drawing",
+                    "Event management",
+                    "Decorations",
+                  ].map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-4 py-2 rounded-full text-xs font-body font-medium border border-border
+                                hover:border-transparent transition-all duration-300 cursor-default
+                                hover:shadow-[0_0_20px_rgba(79,4,183,0.2)]"
+                      style={{
+                        background: "linear-gradient(135deg, rgba(79,4,183,0.08), rgba(255,89,0,0.08))",
+                      }}
+                      onMouseEnter={(e) => {
+                        (e.target as HTMLElement).style.background = "linear-gradient(135deg, rgba(79,4,183,0.25), rgba(255,89,0,0.25))";
+                      }}
+                      onMouseLeave={(e) => {
+                        (e.target as HTMLElement).style.background = "linear-gradient(135deg, rgba(79,4,183,0.08), rgba(255,89,0,0.08))";
+                      }}
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </FadeIn>
           </div>
         </div>
       </div>

@@ -267,6 +267,14 @@ const portfolioItems: PortfolioItem[] = [
     type: "video",
     videoSrc: "/images/Portfolio/animations/an15.mp4",
   },
+  {
+    id: 27,
+    src: "/images/Portfolio/cards/card1.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "cards",
+    title: "Golden Hour",
+    type: "photo",
+  },
 ];
 
 const PortfolioSection = () => {
