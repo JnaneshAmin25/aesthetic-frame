@@ -158,13 +158,41 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #4F04B7, #FF5900);
+  background: rgb(60, 60, 60);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #6a1fd4, #ff7733);
+  background: rgb(60, 60, 60);
 }
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+/* Horizontal scroll only (for tabs, chips, etc.) */
+.scroll-x-only {
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+}
+
+/* Hide scrollbar vertically, allow horizontal */
+.scroll-x-only::-webkit-scrollbar {
+  height: 6px;   /* horizontal scrollbar */
+  width: 0;     /* kill vertical scrollbar */
+}
+
+.scroll-x-only::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-x-only::-webkit-scrollbar-thumb {
+  background: rgb(60, 60, 60);
+  border-radius: 3px;
+}
+
+/* linear-gradient(180deg, #4F04B7, #FF5900) */
 
 /* Selection color */
 ::selection {

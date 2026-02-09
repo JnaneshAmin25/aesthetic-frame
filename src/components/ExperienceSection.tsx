@@ -44,9 +44,9 @@ const ExperienceSection = () => {
   return (
     <section id="experience" ref={sectionRef} className="section-padding section-spacing relative overflow-hidden">
       {/* Background accent */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full opacity-[0.03]"
+      {/* <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full opacity-[0.03]"
         style={{ background: "radial-gradient(circle, #4F04B7, transparent)" }}
-      />
+      /> */}
 
       <div className="max-w-7xl mx-auto">
         <FadeIn>
@@ -61,19 +61,13 @@ const ExperienceSection = () => {
           Work Journey
         </AnimatedText>
 
-        <FadeIn delay={0.2}>
-          <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-16 max-w-2xl">
-            Passionate about visual storytelling, brand films, social media content, and event coverage. Always focused on delivering high-quality visuals with a strong creative impact.
-          </p>
-        </FadeIn>
-
         {/* Divider */}
         <motion.div
           initial={{ scaleX: 0 }}
           animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
           className="w-full h-px mb-12 origin-left"
-          style={{ background: "linear-gradient(90deg, #4F04B7, #FF5900, transparent)" }}
+          style={{ background: "linear-gradient(90deg, transparent, #4F04B7, #FF5900, transparent)" }}
         />
 
         {/* Timeline */}
@@ -144,7 +138,7 @@ const ExperienceSection = () => {
         </div>
 
         {/* Skills section */}
-        <FadeIn delay={0.3}>
+        {/* <FadeIn delay={0.3}>
           <div className="mt-20">
             <h3 className="font-display text-xl md:text-2xl font-bold mb-8">Core Skills</h3>
             <div className="flex flex-wrap gap-3">
@@ -177,7 +171,7 @@ const ExperienceSection = () => {
               ))}
             </div>
           </div>
-        </FadeIn>
+        </FadeIn> */}
       </div>
     </section>
   );

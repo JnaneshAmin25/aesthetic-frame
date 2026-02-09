@@ -49,7 +49,7 @@ const Footer = () => {
           animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
           className="w-full h-px mb-6 origin-left"
-          style={{ background: "linear-gradient(90deg, #4F04B7, #FF5900, transparent)" }}
+          style={{ background: "rgb(60, 60, 60)" }}
         />
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">

@@ -6,7 +6,7 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    const handleScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -42,7 +42,7 @@ const Navbar = () => {
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="font-display text-lg md:text-xl font-bold tracking-wide gradient-text"
           >
-            SUVEERA
+            SH
           </button>
 
           {/* Desktop nav */}
@@ -98,7 +98,7 @@ const Navbar = () => {
                 exit={{ opacity: 0, y: 20 }}
                 transition={{ delay: i * 0.1 }}
                 onClick={() => scrollTo(item.href)}
-                className="font-display text-3xl tracking-wide font-bold gradient-text"
+                className="font-display text-3xl tracking-wide font-bold"
               >
                 {item.label}
               </motion.button>

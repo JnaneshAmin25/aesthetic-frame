@@ -15,84 +15,100 @@ import portfolio6 from "@/assets/portfolio-6.jpg";
 import videoThumb1 from "@/assets/video-thumb-1.jpg";
 import videoThumb2 from "@/assets/video-thumb-2.jpg";
 
+const categories = [
+  "ai work",
+  "animations",
+  "cards",
+  "digital arts",
+  "invitations",
+  "logos",
+  "motion graphics",
+  "photography",
+  "poster frame",
+  "posters",
+  "video",
+] as const;
+
+type Category = typeof categories[number];
+
 interface PortfolioItem {
   id: number;
   src: string;
   alt: string;
-  category: string;
+  category: Category;
   title: string;
   type: "photo" | "video";
   videoSrc?: string;
 }
 
-const portfolioItems: PortfolioItem[] = [
-  {
-    id: 1,
-    src: portfolio1,
-    alt: "Fine art portrait in golden hour light",
-    category: "Portrait",
-    title: "Golden Hour",
-    type: "photo",
-  },
-  {
-    id: 2,
-    src: portfolio2,
-    alt: "Misty mountain landscape at sunrise",
-    category: "Landscape",
-    title: "Morning Mist",
-    type: "photo",
-  },
-  {
-    id: 3,
-    src: portfolio3,
-    alt: "Luxury product photography",
-    category: "Product",
-    title: "Essence",
-    type: "photo",
-  },
-  {
-    id: 4,
-    src: videoThumb1,
-    alt: "Cinematic short film still",
-    category: "Film",
-    title: "Silhouette",
-    type: "video",
-    videoSrc: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-  },
-  {
-    id: 5,
-    src: portfolio4,
-    alt: "Urban architecture at golden hour",
-    category: "Architecture",
-    title: "Urban Light",
-    type: "photo",
-  },
-  {
-    id: 6,
-    src: portfolio5,
-    alt: "Beautiful wedding photography",
-    category: "Wedding",
-    title: "Garden Ceremony",
-    type: "photo",
-  },
-  {
-    id: 7,
-    src: videoThumb2,
-    alt: "Aerial coastal drone footage",
-    category: "Film",
-    title: "Coastal Drift",
-    type: "video",
-    videoSrc: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-  },
-  {
-    id: 8,
-    src: portfolio6,
-    alt: "Moody coffee photography",
-    category: "Product",
-    title: "Morning Ritual",
-    type: "photo",
-  },
-];
+// const portfolioItems: PortfolioItem[] = [
+//   {
+//     id: 1,
+//     src: portfolio1,
+//     alt: "Fine art portrait in golden hour light",
+//     category: "photography",
+//     title: "Golden Hour",
+//     type: "photo",
+//   },
+//   {
+//     id: 2,
+//     src: portfolio2,
+//     alt: "Misty mountain landscape at sunrise",
+//     category: "logos",
+//     title: "Morning Mist",
+//     type: "photo",
+//   },
+//   {
+//     id: 3,
+//     src: portfolio3,
+//     alt: "Luxury product photography",
+//     category: "logos",
+//     title: "Essence",
+//     type: "photo",
+//   },
+//   {
+//     id: 4,
+//     src: videoThumb1,
+//     alt: "Cinematic short film still",
+//     category: "cards",
+//     title: "Silhouette",
+//     type: "video",
+//     videoSrc: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+//   },
+//   {
+//     id: 5,
+//     src: portfolio4,
+//     alt: "Urban architecture at golden hour",
+//     category: "digital arts",
+//     title: "Urban Light",
+//     type: "photo",
+//   },
+//   {
+//     id: 6,
+//     src: portfolio5,
+//     alt: "Beautiful wedding photography",
+//     category: "motion graphics",
+//     title: "Garden Ceremony",
+//     type: "photo",
+//   },
+//   {
+//     id: 7,
+//     src: videoThumb2,
+//     alt: "Aerial coastal drone footage",
+//     category: "motion graphics",
+//     title: "Coastal Drift",
+//     type: "video",
+//     videoSrc: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+//   },
+//   {
+//     id: 8,
+//     src: portfolio6,
+//     alt: "Moody coffee photography",
+//     category: "invitations",
+//     title: "Morning Ritual",
+//     type: "photo",
+//   },
+// ];
 
 const PortfolioSection = () => {
   const [lightbox, setLightbox] = useState<{
@@ -102,17 +118,12 @@ const PortfolioSection = () => {
     alt: string;
   }>({ isOpen: false, type: "photo", src: "", alt: "" });
 
-  const [filter, setFilter] = useState<"all" | "photo" | "video">("all");
+  const [filter, setFilter] = useState<Category>("ai work");
 
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
-  const filteredItems =
-    filter === "all"
-      ? portfolioItems
-      : portfolioItems.filter((item) =>
-          filter === "photo" ? item.type === "photo" : item.type === "video"
-        );
+  // const filteredItems = portfolioItems.filter((item) => item.category === filter);
 
   const openLightbox = (item: PortfolioItem) => {
     setLightbox({
@@ -125,19 +136,10 @@ const PortfolioSection = () => {
 
   return (
     <>
-      <section
-        id="portfolio"
-        ref={sectionRef}
-        className="section-padding section-spacing relative overflow-hidden"
-      >
-        {/* Background accent */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full opacity-[0.02]"
-          style={{ background: "radial-gradient(circle, #4F04B7, #FF5900, transparent)" }}
-        />
-
+      <section id="portfolio" ref={sectionRef} className="section-padding section-spacing relative overflow-hidden">
         {/* Section header */}
         <div className="max-w-7xl mx-auto mb-16 md:mb-24">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+          <div className="flex flex-col gap-8">
             <div>
               <FadeIn>
                 <span className="editorial-label mb-4 block">Portfolio</span>
@@ -152,51 +154,46 @@ const PortfolioSection = () => {
             </div>
 
             {/* Filter tabs */}
-            <FadeIn delay={0.3}>
-              <div className="flex items-center gap-1 p-1 rounded-full" style={{ background: "rgba(255,255,255,0.05)" }}>
-                {(["all", "photo", "video"] as const).map((f) => (
-                  <button
-                    key={f}
-                    onClick={() => setFilter(f)}
-                    className={`px-5 py-2 rounded-full text-xs tracking-[0.15em] uppercase font-body font-medium transition-all duration-300 ${
-                      filter === f
-                        ? "text-white shadow-lg"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                    style={
-                      filter === f
-                        ? { background: "linear-gradient(135deg, #4F04B7, #FF5900)" }
-                        : {}
-                    }
-                  >
-                    {f === "all" ? "All" : f === "photo" ? "Photo" : "Video"}
-                  </button>
-                ))}
+            <FadeIn delay={0.3} className="relative">
+              <div className="w-full overflow-hidden">
+                <div className=" flex flex-nowrap items-center gap-2 p-1 rounded-full scroll-x-only max-w-full">
+                  {categories.map((cat) => (
+                    <button
+                      key={cat}
+                      onClick={() => setFilter(cat)}
+                      className={`flex-shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-[11px] tracking-[0.18em] uppercase font-body font-medium transition-all duration-300
+                        ${filter === cat ? "text-white shadow-lg" : "text-muted-foreground hover:text-foreground"}
+                      `}
+                      style={
+                        filter === cat
+                          ? { background: "linear-gradient(135deg, #4F04B7, #FF5900)" }
+                          : {}
+                      }
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
               </div>
+              {/* Divider line */}
+                <div className="absolute -bottom-5 left-0 w-full h-px"
+                  style={{ background: "linear-gradient(90deg, transparent, #4F04B7, #FF5900, transparent)" }}
+                />
             </FadeIn>
           </div>
-
-          {/* Divider line */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
-            transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
-            className="w-full h-px mt-8 origin-left"
-            style={{ background: "linear-gradient(90deg, #4F04B7, #FF5900, transparent)" }}
-          />
         </div>
 
         {/* Clean grid - uniform sizing */}
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-            {filteredItems.map((item, index) => (
+            {/* {filteredItems.map((item, index) => (
               <PortfolioGridItem
                 key={item.id}
                 item={item}
                 index={index}
                 onClick={() => openLightbox(item)}
               />
-            ))}
+            ))} */}
           </div>
         </div>
       </section>
