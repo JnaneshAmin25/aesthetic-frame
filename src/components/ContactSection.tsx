@@ -163,7 +163,7 @@ const ContactSection = () => {
                 <button
                   type="submit"
                   className="group flex items-center gap-3 mt-4 px-6 py-3 rounded-full text-sm font-body font-medium
-                             text-white hover:gap-5 transition-all duration-300 hover:shadow-[0_0_30px_rgba(79,4,183,0.4)]"
+                             text-white hover:gap-5 transition-all duration-300"
                   style={{ background: "linear-gradient(135deg, #4F04B7, #FF5900)" }}
                 >
                   Send Message

@@ -37,7 +37,7 @@ const AboutSection = () => {
             animate={lineInView ? { scaleX: 1 } : { scaleX: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
             className="w-full h-px mb-16 md:mb-24 origin-left"
-            style={{ background: "linear-gradient(90deg, #4F04B7, #FF5900, transparent)" }}
+            style={{ background: "linear-gradient(90deg, transparent, #4F04B7, #FF5900, transparent)" }}
           />
         </div>
 
@@ -47,7 +47,7 @@ const AboutSection = () => {
           <FadeIn className="md:col-span-4" delay={0.2}>
             <div className="relative overflow-hidden aspect-[3/4] rounded-lg">
               <img
-                src={aboutPortrait}
+                src="/images/Logo/AboutSuveeraImage.webp"
                 alt="Suveera Harikrishnan - Videographer and Photographer"
                 className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
                 loading="lazy"
@@ -57,10 +57,6 @@ const AboutSection = () => {
                 className="absolute inset-0 opacity-0 hover:opacity-30 transition-opacity duration-500"
                 style={{ background: "linear-gradient(135deg, #4F04B7, #FF5900)" }}
               />
-            </div>
-            <div className="mt-4 flex justify-between items-baseline">
-              <span className="gradient-text font-display font-bold text-sm">Suveera Harikrishnan</span>
-              <span className="editorial-number">Udupi, India</span>
             </div>
           </FadeIn>
 
@@ -75,20 +71,23 @@ const AboutSection = () => {
 
               <FadeIn delay={0.4}>
                 <blockquote className="font-display text-2xl md:text-3xl lg:text-4xl leading-[1.2] mb-8 font-bold">
-                  <span className="gradient-text">Passionate</span> about visual storytelling, brand films, 
+                  Passionate about visual storytelling, brand films, 
                   social media content, and event coverage.
                 </blockquote>
               </FadeIn>
-            </div>
 
-            <FadeIn delay={0.5}>
+              <FadeIn delay={0.5}>
               <p className="text-sm text-muted-foreground leading-relaxed max-w-lg">
                 Always focused on delivering high-quality visuals with a strong creative impact. My work spans across event coverage, product shoots, portraits, promotional videos, reels, posters, and motion graphics for digital platforms. I coordinate directly with clients to understand their vision and deliver on time.
               </p>
             </FadeIn>
+            </div>
+
+            {/* <span className="gradient-text"> */}
+
 
             {/* Education */}
-            <FadeIn delay={0.6}>
+            {/* <FadeIn delay={0.6}>
               <div className="mt-12">
                 <h3 className="font-display text-lg font-bold mb-6">Education</h3>
                 <div className="space-y-4">
@@ -112,7 +111,7 @@ const AboutSection = () => {
                   ))}
                 </div>
               </div>
-            </FadeIn>
+            </FadeIn> */}
           </div>
         </div>
       </div>
