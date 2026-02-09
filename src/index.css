@@ -199,3 +199,9 @@ html {
   background: rgba(79, 4, 183, 0.4);
   color: #fff;
 }
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
