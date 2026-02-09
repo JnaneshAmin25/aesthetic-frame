@@ -4,7 +4,7 @@ import { Play } from "lucide-react";
 import AnimatedText from "./AnimatedText";
 import FadeIn from "./FadeIn";
 import Lightbox from "./Lightbox";
-import { useImageLazy, useLoadingProgress, resetProgress, incrementProgress } from "@/hooks/useMediaLoader";
+import { useImageLazy, incrementProgress } from "@/hooks/useMediaLoader";
 
 const categories = [
   "ai work",
@@ -92,30 +92,6 @@ const SkeletonCard = () => (
   </div>
 );
 
-/* ─── Progress Bar ─── */
-const LoadingProgressBar = () => {
-  const progress = useLoadingProgress();
-
-  if (progress >= 100) return null;
-
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed top-0 left-0 right-0 z-[100] h-[3px]"
-    >
-      <motion.div
-        className="h-full"
-        style={{ background: "linear-gradient(90deg, #4F04B7, #FF5900)" }}
-        initial={{ width: "0%" }}
-        animate={{ width: `${progress}%` }}
-        transition={{ duration: 0.3, ease: "easeOut" }}
-      />
-    </motion.div>
-  );
-};
-
 /* ─── Main Section ─── */
 const PortfolioSection = () => {
   const [lightbox, setLightbox] = useState<{
@@ -131,10 +107,6 @@ const PortfolioSection = () => {
 
   const filteredItems = portfolioItems.filter((item) => item.category === filter);
 
-  useEffect(() => {
-    resetProgress(filteredItems.length);
-  }, [filter, filteredItems.length]);
-
   const openLightbox = (item: PortfolioItem) => {
     setLightbox({
       isOpen: true,
@@ -146,10 +118,6 @@ const PortfolioSection = () => {
 
   return (
     <>
-      <AnimatePresence>
-        <LoadingProgressBar />
-      </AnimatePresence>
-
       <section id="portfolio" ref={sectionRef} className="section-padding section-spacing relative overflow-hidden">
         {/* Section header */}
         <div className="max-w-7xl mx-auto mb-16 md:mb-24">
