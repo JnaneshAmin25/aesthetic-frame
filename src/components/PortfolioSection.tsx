@@ -7,16 +7,6 @@ import FadeIn from "./FadeIn";
 import Lightbox from "./Lightbox";
 
 
-
-import portfolio1 from "@/assets/portfolio-1.jpg";
-import portfolio2 from "@/assets/portfolio-2.jpg";
-import portfolio3 from "@/assets/portfolio-3.jpg";
-import portfolio4 from "@/assets/portfolio-4.jpg";
-import portfolio5 from "@/assets/portfolio-5.jpg";
-import portfolio6 from "@/assets/portfolio-6.jpg";
-import videoThumb1 from "@/assets/video-thumb-1.jpg";
-import videoThumb2 from "@/assets/video-thumb-2.jpg";
-
 const categories = [
   "ai work",
   "animations",
@@ -143,51 +133,6 @@ const portfolioItems: PortfolioItem[] = [
   },
   {
     id: 13,
-    src: "/images/Portfolio/animations/an2preview.webp",
-    alt: "Fine art portrait in golden hour light",
-    category: "animations",
-    title: "Golden Hour",
-    type: "video",
-    videoSrc: "/images/Portfolio/animations/an2.mp4",
-  },
-  {
-    id: 14,
-    src: "/images/Portfolio/animations/an3preview.webp",
-    alt: "Fine art portrait in golden hour light",
-    category: "animations",
-    title: "Golden Hour",
-    type: "video",
-    videoSrc: "/images/Portfolio/animations/an3.mp4",
-  },
-  {
-    id: 15,
-    src: "/images/Portfolio/animations/an4preview.webp",
-    alt: "Fine art portrait in golden hour light",
-    category: "animations",
-    title: "Golden Hour",
-    type: "video",
-    videoSrc: "/images/Portfolio/animations/an4.mp4",
-  },
-  {
-    id: 16,
-    src: "/images/Portfolio/animations/an5preview.webp",
-    alt: "Fine art portrait in golden hour light",
-    category: "animations",
-    title: "Golden Hour",
-    type: "video",
-    videoSrc: "/images/Portfolio/animations/an5.mp4",
-  },
-  {
-    id: 17,
-    src: "/images/Portfolio/animations/an6preview.webp",
-    alt: "Fine art portrait in golden hour light",
-    category: "animations",
-    title: "Golden Hour",
-    type: "video",
-    videoSrc: "/images/Portfolio/animations/an6.mp4",
-  },
-  {
-    id: 18,
     src: "/images/Portfolio/animations/an7preview.webp",
     alt: "Fine art portrait in golden hour light",
     category: "animations",
@@ -196,84 +141,13 @@ const portfolioItems: PortfolioItem[] = [
     videoSrc: "/images/Portfolio/animations/an7.mp4",
   },
   {
-    id: 19,
+    id: 14,
     src: "/images/Portfolio/animations/an8preview.webp",
     alt: "Fine art portrait in golden hour light",
     category: "animations",
     title: "Golden Hour",
     type: "video",
     videoSrc: "/images/Portfolio/animations/an8.mp4",
-  },
-  {
-    id: 20,
-    src: "/images/Portfolio/animations/an9preview.webp",
-    alt: "Fine art portrait in golden hour light",
-    category: "animations",
-    title: "Golden Hour",
-    type: "video",
-    videoSrc: "/images/Portfolio/animations/an9.mp4",
-  },
-  {
-    id: 21,
-    src: "/images/Portfolio/animations/an10preview.webp",
-    alt: "Fine art portrait in golden hour light",
-    category: "animations",
-    title: "Golden Hour",
-    type: "video",
-    videoSrc: "/images/Portfolio/animations/an10.mp4",
-  },
-  {
-    id: 22,
-    src: "/images/Portfolio/animations/an11preview.webp",
-    alt: "Fine art portrait in golden hour light",
-    category: "animations",
-    title: "Golden Hour",
-    type: "video",
-    videoSrc: "/images/Portfolio/animations/an11.mp4",
-  },
-  {
-    id: 23,
-    src: "/images/Portfolio/animations/an12preview.webp",
-    alt: "Fine art portrait in golden hour light",
-    category: "animations",
-    title: "Golden Hour",
-    type: "video",
-    videoSrc: "/images/Portfolio/animations/an12.mp4",
-  },
-  {
-    id: 24,
-    src: "/images/Portfolio/animations/an13preview.webp",
-    alt: "Fine art portrait in golden hour light",
-    category: "animations",
-    title: "Golden Hour",
-    type: "video",
-    videoSrc: "/images/Portfolio/animations/an13.mp4",
-  },
-  {
-    id: 25,
-    src: "/images/Portfolio/animations/an14preview.webp",
-    alt: "Fine art portrait in golden hour light",
-    category: "animations",
-    title: "Golden Hour",
-    type: "video",
-    videoSrc: "/images/Portfolio/animations/an14.mp4",
-  },
-  {
-    id: 26,
-    src: "/images/Portfolio/animations/an15preview.webp",
-    alt: "Fine art portrait in golden hour light",
-    category: "animations",
-    title: "Golden Hour",
-    type: "video",
-    videoSrc: "/images/Portfolio/animations/an15.mp4",
-  },
-  {
-    id: 27,
-    src: "/images/Portfolio/cards/card1.webp",
-    alt: "Fine art portrait in golden hour light",
-    category: "cards",
-    title: "Golden Hour",
-    type: "photo",
   },
 ];
 
