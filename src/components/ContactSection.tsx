@@ -14,8 +14,9 @@ const ContactSection = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    setFormData({ name: "", email: "", subject: "", message: "" });
+    const phone = "918762522830";
+    const text = `*New Enquiry*%0A%0A*Name:* ${encodeURIComponent(formData.name)}%0A*Email:* ${encodeURIComponent(formData.email)}%0A*Subject:* ${encodeURIComponent(formData.subject)}%0A*Message:* ${encodeURIComponent(formData.message)}`;
+    window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
   };
 
   return (
@@ -79,12 +80,12 @@ const ContactSection = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
                     <label className="editorial-label block mb-2">Name</label>
-                    <input
+                   <input
                       type="text"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full bg-transparent border-b border-border py-3 text-sm font-body 
-                                 focus:outline-none transition-colors placeholder:text-muted-foreground/50"
+                      className="w-full bg-transparent border-b border-border py-3 text-base font-body 
+                                 focus:outline-none transition-colors placeholder:text-muted-foreground/50 appearance-none"
                       style={{ borderImage: "linear-gradient(90deg, hsl(var(--border)), hsl(var(--border))) 1" }}
                       onFocus={(e) => {
                         (e.target as HTMLElement).style.borderImage = "linear-gradient(90deg, #4F04B7, #FF5900) 1";
@@ -98,12 +99,12 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <label className="editorial-label block mb-2">Email</label>
-                    <input
+                     <input
                       type="email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full bg-transparent border-b border-border py-3 text-sm font-body 
-                                 focus:outline-none transition-colors placeholder:text-muted-foreground/50"
+                      className="w-full bg-transparent border-b border-border py-3 text-base font-body 
+                                 focus:outline-none transition-colors placeholder:text-muted-foreground/50 appearance-none"
                       style={{ borderImage: "linear-gradient(90deg, hsl(var(--border)), hsl(var(--border))) 1" }}
                       onFocus={(e) => {
                         (e.target as HTMLElement).style.borderImage = "linear-gradient(90deg, #4F04B7, #FF5900) 1";
@@ -123,8 +124,8 @@ const ContactSection = () => {
                     type="text"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full bg-transparent border-b border-border py-3 text-sm font-body 
-                               focus:outline-none transition-colors placeholder:text-muted-foreground/50"
+                    className="w-full bg-transparent border-b border-border py-3 text-base font-body 
+                               focus:outline-none transition-colors placeholder:text-muted-foreground/50 appearance-none"
                     style={{ borderImage: "linear-gradient(90deg, hsl(var(--border)), hsl(var(--border))) 1" }}
                     onFocus={(e) => {
                       (e.target as HTMLElement).style.borderImage = "linear-gradient(90deg, #4F04B7, #FF5900) 1";
@@ -134,6 +135,7 @@ const ContactSection = () => {
                     }}
                     placeholder="What's this about?"
                     required
+                    autoComplete="off"
                   />
                 </div>
 
@@ -144,7 +146,7 @@ const ContactSection = () => {
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     rows={4}
                     className="w-full bg-transparent border-b border-border py-3 text-sm font-body resize-none
-                               focus:outline-none transition-colors placeholder:text-muted-foreground/50"
+                               focus:outline-none transition-colors placeholder:text-muted-foreground/50 appearance-none"
                     style={{ borderImage: "linear-gradient(90deg, hsl(var(--border)), hsl(var(--border))) 1" }}
                     onFocus={(e) => {
                       (e.target as HTMLElement).style.borderImage = "linear-gradient(90deg, #4F04B7, #FF5900) 1";
@@ -154,6 +156,7 @@ const ContactSection = () => {
                     }}
                     placeholder="Tell me about your project..."
                     required
+                    autoComplete="off"
                   />
                 </div>
 
