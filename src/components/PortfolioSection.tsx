@@ -6,6 +6,8 @@ import AnimatedText from "./AnimatedText";
 import FadeIn from "./FadeIn";
 import Lightbox from "./Lightbox";
 
+
+
 import portfolio1 from "@/assets/portfolio-1.jpg";
 import portfolio2 from "@/assets/portfolio-2.jpg";
 import portfolio3 from "@/assets/portfolio-3.jpg";
@@ -41,74 +43,231 @@ interface PortfolioItem {
   videoSrc?: string;
 }
 
-// const portfolioItems: PortfolioItem[] = [
-//   {
-//     id: 1,
-//     src: portfolio1,
-//     alt: "Fine art portrait in golden hour light",
-//     category: "photography",
-//     title: "Golden Hour",
-//     type: "photo",
-//   },
-//   {
-//     id: 2,
-//     src: portfolio2,
-//     alt: "Misty mountain landscape at sunrise",
-//     category: "logos",
-//     title: "Morning Mist",
-//     type: "photo",
-//   },
-//   {
-//     id: 3,
-//     src: portfolio3,
-//     alt: "Luxury product photography",
-//     category: "logos",
-//     title: "Essence",
-//     type: "photo",
-//   },
-//   {
-//     id: 4,
-//     src: videoThumb1,
-//     alt: "Cinematic short film still",
-//     category: "cards",
-//     title: "Silhouette",
-//     type: "video",
-//     videoSrc: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-//   },
-//   {
-//     id: 5,
-//     src: portfolio4,
-//     alt: "Urban architecture at golden hour",
-//     category: "digital arts",
-//     title: "Urban Light",
-//     type: "photo",
-//   },
-//   {
-//     id: 6,
-//     src: portfolio5,
-//     alt: "Beautiful wedding photography",
-//     category: "motion graphics",
-//     title: "Garden Ceremony",
-//     type: "photo",
-//   },
-//   {
-//     id: 7,
-//     src: videoThumb2,
-//     alt: "Aerial coastal drone footage",
-//     category: "motion graphics",
-//     title: "Coastal Drift",
-//     type: "video",
-//     videoSrc: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-//   },
-//   {
-//     id: 8,
-//     src: portfolio6,
-//     alt: "Moody coffee photography",
-//     category: "invitations",
-//     title: "Morning Ritual",
-//     type: "photo",
-//   },
-// ];
+const portfolioItems: PortfolioItem[] = [
+  {
+    id: 1,
+    src: "/images/Portfolio/AIWork/ai1.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "ai work",
+    title: "Golden Hour",
+    type: "photo",
+  },
+  {
+    id: 2,
+    src: "/images/Portfolio/AIWork/ai2.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "ai work",
+    title: "Golden Hour",
+    type: "photo",
+  },
+  {
+    id: 3,
+    src: "/images/Portfolio/AIWork/ai3.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "ai work",
+    title: "Golden Hour",
+    type: "photo",
+  },
+  {
+    id: 4,
+    src: "/images/Portfolio/AIWork/ai4.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "ai work",
+    title: "Golden Hour",
+    type: "photo",
+  },
+  {
+    id: 5,
+    src: "/images/Portfolio/AIWork/ai5.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "ai work",
+    title: "Golden Hour",
+    type: "photo",
+  },
+  {
+    id: 6,
+    src: "/images/Portfolio/AIWork/ai6.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "ai work",
+    title: "Golden Hour",
+    type: "photo",
+  },
+  {
+    id: 7,
+    src: "/images/Portfolio/AIWork/ai7.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "ai work",
+    title: "Golden Hour",
+    type: "photo",
+  },
+  {
+    id: 8,
+    src: "/images/Portfolio/AIWork/ai8.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "ai work",
+    title: "Golden Hour",
+    type: "photo",
+  },
+  {
+    id: 9,
+    src: "/images/Portfolio/AIWork/ai9.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "ai work",
+    title: "Golden Hour",
+    type: "photo",
+  },
+  {
+    id: 10,
+    src: "/images/Portfolio/AIWork/ai10.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "ai work",
+    title: "Golden Hour",
+    type: "photo",
+  },
+  {
+    id: 11,
+    src: "/images/Portfolio/AIWork/ai11.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "ai work",
+    title: "Golden Hour",
+    type: "photo",
+  },
+  {
+    id: 12,
+    src: "/images/Portfolio/animations/an1preview.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc : "/images/Portfolio/animations/an1.mp4",
+  },
+  {
+    id: 13,
+    src: "/images/Portfolio/animations/an2preview.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: "/images/Portfolio/animations/an2.mp4",
+  },
+  {
+    id: 14,
+    src: "/images/Portfolio/animations/an3preview.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: "/images/Portfolio/animations/an3.mp4",
+  },
+  {
+    id: 15,
+    src: "/images/Portfolio/animations/an4preview.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: "/images/Portfolio/animations/an4.mp4",
+  },
+  {
+    id: 16,
+    src: "/images/Portfolio/animations/an5preview.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: "/images/Portfolio/animations/an5.mp4",
+  },
+  {
+    id: 17,
+    src: "/images/Portfolio/animations/an6preview.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: "/images/Portfolio/animations/an6.mp4",
+  },
+  {
+    id: 18,
+    src: "/images/Portfolio/animations/an7preview.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: "/images/Portfolio/animations/an7.mp4",
+  },
+  {
+    id: 19,
+    src: "/images/Portfolio/animations/an8preview.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: "/images/Portfolio/animations/an8.mp4",
+  },
+  {
+    id: 20,
+    src: "/images/Portfolio/animations/an9preview.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: "/images/Portfolio/animations/an9.mp4",
+  },
+  {
+    id: 21,
+    src: "/images/Portfolio/animations/an10preview.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: "/images/Portfolio/animations/an10.mp4",
+  },
+  {
+    id: 22,
+    src: "/images/Portfolio/animations/an11preview.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: "/images/Portfolio/animations/an11.mp4",
+  },
+  {
+    id: 23,
+    src: "/images/Portfolio/animations/an12preview.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: "/images/Portfolio/animations/an12.mp4",
+  },
+  {
+    id: 24,
+    src: "/images/Portfolio/animations/an13preview.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: "/images/Portfolio/animations/an13.mp4",
+  },
+  {
+    id: 25,
+    src: "/images/Portfolio/animations/an14preview.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: "/images/Portfolio/animations/an14.mp4",
+  },
+  {
+    id: 26,
+    src: "/images/Portfolio/animations/an15preview.webp",
+    alt: "Fine art portrait in golden hour light",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: "/images/Portfolio/animations/an15.mp4",
+  },
+];
 
 const PortfolioSection = () => {
   const [lightbox, setLightbox] = useState<{
@@ -123,7 +282,7 @@ const PortfolioSection = () => {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
-  // const filteredItems = portfolioItems.filter((item) => item.category === filter);
+  const filteredItems = portfolioItems.filter((item) => item.category === filter);
 
   const openLightbox = (item: PortfolioItem) => {
     setLightbox({
@@ -186,14 +345,14 @@ const PortfolioSection = () => {
         {/* Clean grid - uniform sizing */}
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-            {/* {filteredItems.map((item, index) => (
+            {filteredItems.map((item, index) => (
               <PortfolioGridItem
                 key={item.id}
                 item={item}
                 index={index}
                 onClick={() => openLightbox(item)}
               />
-            ))} */}
+            ))}
           </div>
         </div>
       </section>
@@ -203,7 +362,7 @@ const PortfolioSection = () => {
         onClose={() => setLightbox((prev) => ({ ...prev, isOpen: false }))}
         type={lightbox.type}
         src={lightbox.src}
-        alt={lightbox.alt}
+        alt={lightbox.alt} 
       />
     </>
   );
@@ -238,12 +397,9 @@ const PortfolioGridItem = ({ item, index, onClick }: PortfolioGridItemProps) => 
       {/* Hover overlay with gradient */}
       <div 
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end p-5 rounded-lg"
-        style={{ background: "linear-gradient(180deg, transparent 40%, rgba(79,4,183,0.6) 70%, rgba(0,0,0,0.8) 100%)" }}
+        // style={{ background: "linear-gradient(180deg, transparent 40%, rgba(79,4,183,0.6) 70%, rgba(0,0,0,0.8) 100%)" }}
       >
         <div className="translate-y-3 group-hover:translate-y-0 transition-transform duration-500">
-          <span className="text-[10px] tracking-[0.3em] uppercase text-white/70 font-body font-medium block mb-1">
-            {item.category}
-          </span>
           <h3 className="font-display text-lg text-white font-bold">
             {item.title}
           </h3>
@@ -262,13 +418,6 @@ const PortfolioGridItem = ({ item, index, onClick }: PortfolioGridItemProps) => 
           </div>
         </div>
       )}
-
-      {/* Number tag */}
-      <div className="absolute top-3 right-3">
-        <span className="text-[10px] tracking-[0.2em] text-white/50 font-body tabular-nums">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-      </div>
     </motion.div>
   );
 };

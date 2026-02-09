@@ -30,40 +30,27 @@ const Navbar = () => {
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.2 }}
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-          scrolled 
-            ? "backdrop-blur-xl border-b border-border" 
-            : "bg-transparent"
-        }`}
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 
+          ${scrolled ? "backdrop-blur-xl border-b border-border" : "bg-transparent"}
+        `}
         style={scrolled ? { backgroundColor: "rgba(10, 10, 10, 0.8)" } : {}}
       >
         <div className="section-padding flex items-center justify-between h-16 md:h-20">
-          <button 
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="font-display text-lg md:text-xl font-bold tracking-wide gradient-text"
-          >
-            SH
+          <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="flex items-center" aria-label="Scroll to top">
+            <img src="/images/Logo/SH_Logo.webp" alt="SH Logo" className="h-12 md:h-16 aspect-square object-contain"/>
           </button>
 
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-10">
             {navItems.map((item) => (
-              <button
-                key={item.label}
-                onClick={() => scrollTo(item.href)}
-                className="nav-link"
-              >
+              <button key={item.label} onClick={() => scrollTo(item.href)} className="nav-link">
                 {item.label}
               </button>
             ))}
           </div>
 
           {/* Mobile hamburger */}
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden flex flex-col gap-1.5 p-2"
-            aria-label="Toggle menu"
-          >
+          <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden flex flex-col gap-1.5 p-2" aria-label="Toggle menu">
             <motion.span
               animate={menuOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
               className="block w-6 h-px bg-foreground origin-center"
