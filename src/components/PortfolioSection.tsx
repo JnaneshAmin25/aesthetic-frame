@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { Play } from "lucide-react";
+import { Play, ChevronLeft, ChevronRight } from "lucide-react";
 import AnimatedText from "./AnimatedText";
 import FadeIn from "./FadeIn";
 import Lightbox from "./Lightbox";
@@ -510,6 +510,107 @@ const SkeletonCard = () => (
   </div>
 );
 
+/* ─── Filter Tabs with arrow navigation on desktop, scrollbar on mobile ─── */
+const FilterTabs = ({ filter, setFilter }: { filter: Category; setFilter: (c: Category) => void }) => {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const checkScroll = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 2);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 2);
+  };
+
+  useEffect(() => {
+    checkScroll();
+    const el = scrollRef.current;
+    el?.addEventListener("scroll", checkScroll, { passive: true });
+    window.addEventListener("resize", checkScroll);
+    return () => {
+      el?.removeEventListener("scroll", checkScroll);
+      window.removeEventListener("resize", checkScroll);
+    };
+  }, []);
+
+  const scroll = (dir: "left" | "right") => {
+    scrollRef.current?.scrollBy({ left: dir === "left" ? -200 : 200, behavior: "smooth" });
+  };
+
+  return (
+    <FadeIn delay={0.3} className="relative">
+      <div className="relative flex items-center">
+        {/* Left arrow – desktop only */}
+        <button
+          onClick={() => scroll("left")}
+          className={`hidden md:flex items-center justify-center w-8 h-8 rounded-full flex-shrink-0 transition-all duration-300 mr-2 ${
+            canScrollLeft
+              ? "text-foreground bg-white/10 hover:bg-white/20 cursor-pointer"
+              : "text-muted-foreground/30 cursor-default"
+          }`}
+          aria-label="Scroll left"
+          disabled={!canScrollLeft}
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+
+        {/* Scrollable tabs */}
+        <div
+          ref={scrollRef}
+          className="flex-1 overflow-x-auto pb-3 md:pb-0 scrollbar-thin md:scrollbar-none"
+          style={{
+            scrollbarWidth: 'thin',
+            scrollbarColor: 'rgba(79,4,183,0.4) rgba(255,255,255,0.05)',
+          }}
+        >
+          <style>{`
+            .scrollbar-thin::-webkit-scrollbar { height: 4px; }
+            .scrollbar-thin::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 999px; }
+            .scrollbar-thin::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #4F04B7, #FF5900); border-radius: 999px; }
+            .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: linear-gradient(90deg, #6B1FD4, #FF7A33); }
+            .scrollbar-none::-webkit-scrollbar { display: none; }
+            .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+          `}</style>
+          <div className="flex flex-nowrap items-center gap-2 p-1 w-max">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setFilter(cat)}
+                className={`flex-shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-[11px] tracking-[0.18em] uppercase font-body font-medium transition-all duration-300
+                  ${filter === cat ? "text-white shadow-lg" : "text-muted-foreground hover:text-foreground"}
+                `}
+                style={filter === cat ? { background: "linear-gradient(135deg, #4F04B7, #FF5900)" } : {}}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Right arrow – desktop only */}
+        <button
+          onClick={() => scroll("right")}
+          className={`hidden md:flex items-center justify-center w-8 h-8 rounded-full flex-shrink-0 transition-all duration-300 ml-2 ${
+            canScrollRight
+              ? "text-foreground bg-white/10 hover:bg-white/20 cursor-pointer"
+              : "text-muted-foreground/30 cursor-default"
+          }`}
+          aria-label="Scroll right"
+          disabled={!canScrollRight}
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
+      </div>
+
+      <div
+        className="absolute -bottom-5 left-0 w-full h-px"
+        style={{ background: "linear-gradient(90deg, transparent, #4F04B7, #FF5900, transparent)" }}
+      />
+    </FadeIn>
+  );
+};
+
 /* ─── Main Section ─── */
 const PortfolioSection = () => {
   const [lightbox, setLightbox] = useState<{
@@ -554,47 +655,7 @@ const PortfolioSection = () => {
             </div>
 
             {/* Filter tabs */}
-            <FadeIn delay={0.3} className="relative">
-              <div className="w-full overflow-x-auto scrollbar-thin pb-3" style={{
-                scrollbarWidth: 'thin',
-                scrollbarColor: 'rgba(79,4,183,0.4) rgba(255,255,255,0.05)',
-              }}>
-                <style>{`
-                  .scrollbar-thin::-webkit-scrollbar {
-                    height: 4px;
-                  }
-                  .scrollbar-thin::-webkit-scrollbar-track {
-                    background: rgba(255,255,255,0.05);
-                    border-radius: 999px;
-                  }
-                  .scrollbar-thin::-webkit-scrollbar-thumb {
-                    background: linear-gradient(90deg, #4F04B7, #FF5900);
-                    border-radius: 999px;
-                  }
-                  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-                    background: linear-gradient(90deg, #6B1FD4, #FF7A33);
-                  }
-                `}</style>
-                <div className="flex flex-nowrap items-center gap-2 p-1 rounded-full max-w-full w-max">
-                  {categories.map((cat) => (
-                    <button
-                      key={cat}
-                      onClick={() => setFilter(cat)}
-                      className={`flex-shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-[11px] tracking-[0.18em] uppercase font-body font-medium transition-all duration-300
-                        ${filter === cat ? "text-white shadow-lg" : "text-muted-foreground hover:text-foreground"}
-                      `}
-                      style={filter === cat ? { background: "linear-gradient(135deg, #4F04B7, #FF5900)" } : {}}
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div
-                className="absolute -bottom-5 left-0 w-full h-px"
-                style={{ background: "linear-gradient(90deg, transparent, #4F04B7, #FF5900, transparent)" }}
-              />
-            </FadeIn>
+            <FilterTabs filter={filter} setFilter={setFilter} />
           </div>
         </div>
 
