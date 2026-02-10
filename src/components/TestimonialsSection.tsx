@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import AnimatedText from "./AnimatedText";
@@ -32,7 +32,7 @@ const testimonials: Testimonial[] = [
   },
   {
     id: 4,
-    text: "We had Suvira as the photographer for my sister’s baby shower, and it was truly a wonderful experience. He captured every moment so beautifully and naturally - each photo reflects genuine emotions and joy. His editing is clean and elegant, and he delivered all the pictures on time with great professionalism. Beyond photography, he was very supportive during the event and made everyone feel comfortable, which helped us enjoy the occasion even more. My sister and our entire family absolutely loved his work. Thank you, Suvira, for preserving our special memories so perfectly. Highly recommended! 📸",
+    text: "We had Suvira as the photographer for my sister's baby shower, and it was truly a wonderful experience. He captured every moment so beautifully and naturally - each photo reflects genuine emotions and joy. His editing is clean and elegant, and he delivered all the pictures on time with great professionalism. Beyond photography, he was very supportive during the event and made everyone feel comfortable, which helped us enjoy the occasion even more. My sister and our entire family absolutely loved his work. Thank you, Suvira, for preserving our special memories so perfectly. Highly recommended! 📸",
     name: "Ramya deshapande",
     role: "Client",
   },
@@ -40,34 +40,27 @@ const testimonials: Testimonial[] = [
 
 const TEXT_LIMIT = 180;
 
+const slideVariants = {
+  enter: (dir: number) => ({ x: dir > 0 ? 300 : -300, opacity: 0 }),
+  center: { x: 0, opacity: 1 },
+  exit: (dir: number) => ({ x: dir > 0 ? -300 : 300, opacity: 0 }),
+};
+
 const TestimonialsSection = () => {
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [expanded, setExpanded] = useState<Record<number, boolean>>({});
-  const [cardsPerView, setCardsPerView] = useState(2);
 
-  // Responsive cards per view
-  useEffect(() => {
-    const updateCards = () => {
-      setCardsPerView(window.innerWidth < 768 ? 1 : 2);
-    };
-    updateCards();
-    window.addEventListener("resize", updateCards);
-    return () => window.removeEventListener("resize", updateCards);
-  }, []);
-
-  const totalPages = Math.ceil(testimonials.length / cardsPerView);
-
-  const currentCards = useMemo(() => {
-    const start = index * cardsPerView;
-    return testimonials.slice(start, start + cardsPerView);
-  }, [index, cardsPerView]);
-
-  const next = () => setIndex((prev) => (prev + 1) % totalPages);
-  const prev = () => setIndex((prev) => (prev - 1 + totalPages) % totalPages);
+  const next = () => { setDirection(1); setIndex((prev) => (prev + 1) % testimonials.length); };
+  const prev = () => { setDirection(-1); setIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length); };
 
   const toggleExpand = (id: number) => {
     setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
   };
+
+  const t = testimonials[index];
+  const isExpanded = expanded[t.id];
+  const shortText = t.text.slice(0, TEXT_LIMIT);
 
   return (
     <section id="testimonials" className="section-padding section-spacing relative overflow-hidden">
@@ -94,89 +87,66 @@ const TestimonialsSection = () => {
         </FadeIn>
 
         {/* Carousel */}
-        <div className="relative">
-          <AnimatePresence mode="wait">
+        <div className="relative max-w-3xl mx-auto">
+          <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={index}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className={`grid gap-8 ${
-                cardsPerView === 1 ? "grid-cols-1" : "grid-cols-1 md:grid-cols-2"
-              }`}
-              style={{ perspective: "1200px" }}
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
             >
-              {currentCards.map((t, i) => {
-                const isExpanded = expanded[t.id];
-                const shortText = t.text.slice(0, TEXT_LIMIT);
+              <div className="rounded-2xl border border-border/60 bg-card/60 backdrop-blur-sm p-6 md:p-8 flex flex-col justify-between transition-all duration-300 hover:border-foreground/20">
+                {/* Text */}
+                <div>
+                  <p className="text-sm md:text-base text-muted-foreground leading-[1.8] text-left">
+                    {isExpanded ? t.text : shortText}
+                    {!isExpanded && t.text.length > TEXT_LIMIT && "..."}
+                  </p>
 
-                return (
-                  <motion.div
-                    key={t.id}
-                    initial={{ opacity: 0, rotateY: -15, x: 60, scale: 0.95 }}
-                    animate={{ opacity: 1, rotateY: 0, x: 0, scale: 1 }}
-                    exit={{ opacity: 0, rotateY: 15, x: -60, scale: 0.95 }}
-                    transition={{
-                      duration: 0.5,
-                      delay: i * 0.12,
-                      ease: [0.25, 0.46, 0.45, 0.94],
-                    }}
-                  >
-                  <div
-                    className="rounded-2xl border border-border/60 bg-card/60 backdrop-blur-sm p-6 md:p-8 flex flex-col justify-between transition-all duration-300 hover:border-foreground/20"
-                  >
-                    {/* Text */}
-                    <div>
-                      <p className="text-sm md:text-base text-muted-foreground leading-[1.8] text-left">
-                        {isExpanded ? t.text : shortText}
-                        {!isExpanded && t.text.length > TEXT_LIMIT && "..."}
-                      </p>
+                  {t.text.length > TEXT_LIMIT && (
+                    <button
+                      onClick={() => toggleExpand(t.id)}
+                      className="mt-4 text-sm font-medium text-foreground hover:opacity-80 transition"
+                    >
+                      {isExpanded ? "See less" : "See more"}
+                    </button>
+                  )}
+                </div>
 
-                      {t.text.length > TEXT_LIMIT && (
-                        <button
-                          onClick={() => toggleExpand(t.id)}
-                          className="mt-4 text-sm font-medium text-foreground hover:opacity-80 transition"
-                        >
-                          {isExpanded ? "See less" : "See more"}
-                        </button>
-                      )}
-                    </div>
+                {/* Divider */}
+                <div className="my-6 h-px w-full bg-gradient-to-r from-transparent via-border to-transparent" />
 
-                    {/* Divider */}
-                    <div className="my-6 h-px w-full bg-gradient-to-r from-transparent via-border to-transparent" />
-
-                    {/* Author */}
-                    <div>
-                      <p className="font-display font-semibold text-lg gradient-text">
-                        {t.name}
-                      </p>
-                      <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground mt-1">
-                        {t.role}
-                      </p>
-                    </div>
-                  </div>
-                  </motion.div>
-                );
-              })}
+                {/* Author */}
+                <div>
+                  <p className="font-display font-semibold text-lg gradient-text">
+                    {t.name}
+                  </p>
+                  <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground mt-1">
+                    {t.role}
+                  </p>
+                </div>
+              </div>
             </motion.div>
           </AnimatePresence>
 
           {/* Controls */}
-          {totalPages > 1 && (
+          {testimonials.length > 1 && (
             <>
               <button
                 onClick={prev}
-                className="absolute -left-4 md:-left-8 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-border/60 bg-card/70 backdrop-blur-sm flex items-center justify-center text-muted-foreground hover:text-foreground transition"
-                aria-label="Previous testimonials"
+                className="absolute -left-4 md:-left-14 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-border/60 bg-card/70 backdrop-blur-sm flex items-center justify-center text-muted-foreground hover:text-foreground transition"
+                aria-label="Previous testimonial"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
 
               <button
                 onClick={next}
-                className="absolute -right-4 md:-right-8 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-border/60 bg-card/70 backdrop-blur-sm flex items-center justify-center text-muted-foreground hover:text-foreground transition"
-                aria-label="Next testimonials"
+                className="absolute -right-4 md:-right-14 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-border/60 bg-card/70 backdrop-blur-sm flex items-center justify-center text-muted-foreground hover:text-foreground transition"
+                aria-label="Next testimonial"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
