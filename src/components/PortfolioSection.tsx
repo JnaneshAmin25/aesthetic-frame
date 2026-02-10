@@ -542,18 +542,18 @@ const FilterTabs = ({ filter, setFilter }: { filter: Category; setFilter: (c: Ca
   return (
     <FadeIn delay={0.3} className="relative">
       <div className="relative flex items-center">
-        {/* Left arrow – desktop only */}
+        {/* Left arrow */}
         <button
           onClick={() => scroll("left")}
-          className={`hidden md:flex items-center justify-center w-8 h-8 rounded-full flex-shrink-0 transition-all duration-300 mr-2 ${
+          className={`flex items-center justify-center flex-shrink-0 transition-all duration-300 mr-1 md:mr-2 ${
             canScrollLeft
-              ? "text-foreground bg-white/10 hover:bg-white/20 cursor-pointer"
+              ? "text-foreground cursor-pointer"
               : "text-muted-foreground/30 cursor-default"
           }`}
           aria-label="Scroll left"
           disabled={!canScrollLeft}
         >
-          <ChevronLeft className="w-4 h-4" />
+          <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" />
         </button>
 
         {/* Scrollable tabs */}
@@ -589,18 +589,18 @@ const FilterTabs = ({ filter, setFilter }: { filter: Category; setFilter: (c: Ca
           </div>
         </div>
 
-        {/* Right arrow – desktop only */}
+        {/* Right arrow */}
         <button
           onClick={() => scroll("right")}
-          className={`hidden md:flex items-center justify-center w-8 h-8 rounded-full flex-shrink-0 transition-all duration-300 ml-2 ${
+          className={`flex items-center justify-center flex-shrink-0 transition-all duration-300 ml-1 md:ml-2 ${
             canScrollRight
-              ? "text-foreground bg-white/10 hover:bg-white/20 cursor-pointer"
+              ? "text-foreground cursor-pointer"
               : "text-muted-foreground/30 cursor-default"
           }`}
           aria-label="Scroll right"
           disabled={!canScrollRight}
         >
-          <ChevronRight className="w-4 h-4" />
+          <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
         </button>
       </div>
 
