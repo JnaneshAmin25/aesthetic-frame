@@ -198,7 +198,7 @@ const PortfolioSection = () => {
     <>
       <section id="portfolio" ref={sectionRef} className="section-padding section-spacing relative overflow-hidden">
         {/* Section header */}
-        <div className="max-w-7xl mx-auto mb-16 md:mb-24">
+        <div className="max-w-7xl mx-auto mb-8 md:mb-12">
           <div className="flex flex-col gap-8">
             <div>
               <FadeIn>
