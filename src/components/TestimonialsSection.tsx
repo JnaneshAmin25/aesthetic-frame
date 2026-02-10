@@ -98,21 +98,32 @@ const TestimonialsSection = () => {
           <AnimatePresence mode="wait">
             <motion.div
               key={index}
-              initial={{ opacity: 0, x: 80 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -80 }}
-              transition={{ duration: 0.45, ease: "easeOut" }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
               className={`grid gap-8 ${
                 cardsPerView === 1 ? "grid-cols-1" : "grid-cols-1 md:grid-cols-2"
               }`}
+              style={{ perspective: "1200px" }}
             >
-              {currentCards.map((t) => {
+              {currentCards.map((t, i) => {
                 const isExpanded = expanded[t.id];
                 const shortText = t.text.slice(0, TEXT_LIMIT);
 
                 return (
-                  <div
+                  <motion.div
                     key={t.id}
+                    initial={{ opacity: 0, rotateY: -15, x: 60, scale: 0.95 }}
+                    animate={{ opacity: 1, rotateY: 0, x: 0, scale: 1 }}
+                    exit={{ opacity: 0, rotateY: 15, x: -60, scale: 0.95 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: i * 0.12,
+                      ease: [0.25, 0.46, 0.45, 0.94],
+                    }}
+                  >
+                  <div
                     className="rounded-2xl border border-border/60 bg-card/60 backdrop-blur-sm p-6 md:p-8 flex flex-col justify-between transition-all duration-300 hover:border-foreground/20"
                   >
                     {/* Text */}
@@ -145,6 +156,7 @@ const TestimonialsSection = () => {
                       </p>
                     </div>
                   </div>
+                  </motion.div>
                 );
               })}
             </motion.div>
