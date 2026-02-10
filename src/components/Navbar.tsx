@@ -37,7 +37,7 @@ const Navbar = () => {
       >
         <div className="section-padding flex items-center justify-between h-16 md:h-20">
           <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="flex items-center" aria-label="Scroll to top">
-            <img src="/images/Logo/SH_Logo.webp" alt="SH Logo" className="h-12 md:h-16 aspect-square object-contain"/>
+            <img src="https://res.cloudinary.com/dnxxu7u4m/image/upload/f_auto,q_auto/Home/images/Logo/SH_Logo" alt="SH Logo" className="h-12 md:h-16 aspect-square object-contain"/>
           </button>
 
           {/* Desktop nav */}
