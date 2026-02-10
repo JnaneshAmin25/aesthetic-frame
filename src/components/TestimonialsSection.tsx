@@ -67,18 +67,25 @@ const TestimonialsSection = () => {
       </div>
 
       <div className="max-w-5xl mx-auto relative z-10">
-        {/* Section header */}
-        <div className="text-center mb-16 md:mb-20">
-          <FadeIn>
-            <span className="editorial-label mb-4 block">Testimonials</span>
-          </FadeIn>
-          <AnimatedText
-            as="h2"
-            className="text-3xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight"
-          >
-            Words That Fuel The Craft
-          </AnimatedText>
-        </div>
+        {/* Section header — left aligned like other sections */}
+        <FadeIn>
+          <span className="editorial-label mb-4 block">Testimonials</span>
+        </FadeIn>
+        <AnimatedText
+          as="h2"
+          className="text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-[1.1] mb-6"
+          delay={0.1}
+        >
+          Words That Fuel The Craft
+        </AnimatedText>
+
+        {/* Divider */}
+        <FadeIn>
+          <div
+            className="w-full h-px mb-16 md:mb-20"
+            style={{ background: "linear-gradient(90deg, transparent, #4F04B7, #FF5900, transparent)" }}
+          />
+        </FadeIn>
 
         {/* Testimonial card */}
         <div className="relative">
