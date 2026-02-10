@@ -21,7 +21,7 @@ const testimonials: Testimonial[] = [
   {
     id: 2,
     text: "One of the best works ever seen. Your photographs look soo aesthetic and classy and no comments about the videography and editing, ufff!! One of best colour grading brooo What talented you are!! Keep up your passion and keep it up forever LOVE IT THOU ❤️",
-    name: "Harivittal kodanchar",
+    name: "Harivittala kodancha",
     role: "Client",
   },
   {
