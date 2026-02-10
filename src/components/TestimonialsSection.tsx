@@ -36,6 +36,12 @@ const testimonials: Testimonial[] = [
     name: "Ramya deshapande",
     role: "Client",
   },
+  {
+    id: 5,
+    text: "Suvira has been a part of so many important moments in my life, both personal and professional. From my dance performances to family events and children’s photography - he has always captured every moment with perfection and genuine emotion. Not just photography, he has supported me with videography, video editing, and even song editing. He is truly an all-rounder and works with great professionalism, patience, and dedication. I always feel confident and comfortable whenever he is handling my shoots because he understands exactly what we expect. His work is clear, creative, and delivered on time, and every memory he captures becomes something we can cherish forever. If anyone is looking for a reliable and talented photographer, Suvira is absolutely the best choice. Highly recommended!",
+    name: "Shruthi Kiran",
+    role: "",
+  },
 ];
 
 const TEXT_LIMIT = 180;
@@ -152,6 +158,26 @@ const TestimonialsSection = () => {
               </button>
             </>
           )}
+        </div>
+
+        {/* Dots */}
+        <div className="mt-8 flex items-center justify-center gap-3">
+          {testimonials.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => {
+                setDirection(i > index ? 1 : -1);
+                setIndex(i);
+              }}
+              aria-label={`Go to testimonial ${i + 1}`}
+              className={`h-2.5 w-2.5 rounded-full transition-all duration-300
+                ${
+                  i === index
+                    ? "bg-foreground/70 scale-110"
+                    : "bg-border hover:bg-foreground/40"
+                }`}
+            />
+          ))}
         </div>
       </div>
     </section>
