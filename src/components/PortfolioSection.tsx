@@ -555,8 +555,27 @@ const PortfolioSection = () => {
 
             {/* Filter tabs */}
             <FadeIn delay={0.3} className="relative">
-              <div className="w-full overflow-hidden">
-                <div className="flex flex-nowrap items-center gap-2 p-1 rounded-full scroll-x-only max-w-full">
+              <div className="w-full overflow-x-auto scrollbar-thin pb-3" style={{
+                scrollbarWidth: 'thin',
+                scrollbarColor: 'rgba(79,4,183,0.4) rgba(255,255,255,0.05)',
+              }}>
+                <style>{`
+                  .scrollbar-thin::-webkit-scrollbar {
+                    height: 4px;
+                  }
+                  .scrollbar-thin::-webkit-scrollbar-track {
+                    background: rgba(255,255,255,0.05);
+                    border-radius: 999px;
+                  }
+                  .scrollbar-thin::-webkit-scrollbar-thumb {
+                    background: linear-gradient(90deg, #4F04B7, #FF5900);
+                    border-radius: 999px;
+                  }
+                  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+                    background: linear-gradient(90deg, #6B1FD4, #FF7A33);
+                  }
+                `}</style>
+                <div className="flex flex-nowrap items-center gap-2 p-1 rounded-full max-w-full w-max">
                   {categories.map((cat) => (
                     <button
                       key={cat}
