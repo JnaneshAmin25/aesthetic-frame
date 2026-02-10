@@ -40,16 +40,16 @@ const OrbitIcons = ({ containerRef }: OrbitIconsProps) => {
       {/* Rings scale with image */}
 
       {/* Stable icons */}
-      <div className={`${iconBase} top-[68%] left-[8%]`}>
-        <SiAdobephotoshop className="text-sky-400 text-4xl md:text-7xl" />
+      <div className={`${iconBase} top-[68%] left-[0] md:top-[68%] md:left-[8%]`}>
+        <SiAdobephotoshop className="text-sky-400 text-3xl md:5xl lg:text-7xl" />
       </div>
 
-      <div className={`${iconBase} top-[30%] right-[6%]`}>
-        <SiAdobeillustrator className="text-orange-400 text-4xl md:text-7xl" />
+      <div className={`${iconBase} top-[20%] right-0 md:top-[30%] md:right-[6%]`}>
+        <SiAdobeillustrator className="text-orange-400 text-3xl md:5xl lg:text-7xl" />
       </div>
 
-      <div className={`${iconBase} top-[20%] left-[18%]`}>
-        <FaFigma className="text-pink-400 text-4xl md:text-7xl" />
+      <div className={`${iconBase} top-[17%] left-[8%] md:top-[20%] md:left-[18%]`}>
+        <FaFigma className="text-pink-400 text-3xl md:5xl lg:text-7xl" />
       </div>
     </div>
   );
