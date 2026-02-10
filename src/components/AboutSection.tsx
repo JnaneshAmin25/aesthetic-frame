@@ -47,7 +47,7 @@ const AboutSection = () => {
           <FadeIn className="md:col-span-4" delay={0.2}>
             <div className="relative overflow-hidden aspect-[3/4] rounded-lg">
               <img
-                src="https://res.cloudinary.com/dnxxu7u4m/image/upload/f_auto,q_auto/Home/images/Logo/AboutSuveeraImage"
+                src="https://res.cloudinary.com/dnxxu7u4m/image/upload/f_auto,q_auto/AboutSuveeraImage"
                 alt="Suveera Harikrishnan - Videographer and Photographer"
                 className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
                 loading="lazy"
