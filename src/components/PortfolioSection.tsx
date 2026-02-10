@@ -179,7 +179,7 @@ const PortfolioSection = () => {
     alt: string;
   }>({ isOpen: false, type: "photo", src: "", alt: "" });
 
-  const [filter, setFilter] = useState<Category>("ai work");
+  const [filter, setFilter] = useState<Category>("motion graphics");
 
   const sectionRef = useRef(null);
 
