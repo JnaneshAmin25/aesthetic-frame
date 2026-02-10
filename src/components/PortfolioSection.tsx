@@ -182,12 +182,12 @@ const portfolioItems: PortfolioItem[] = [
   { id: 79, src: cldImg("card3"), alt: "Card design", category: "visiting card", title: "Golden Hour", type: "photo" },
   {
     id: 97,
-    src: cldImg("mg1Preview"),
+    src: cldImg("mg7Preview"),
     alt: "Motion Graphics",
     category: "motion graphics",
     title: "Golden Hour",
     type: "video",
-    videoSrc: cldVideo("mg1.mp4"),
+    videoSrc: cldVideo("mg7.mp4"),
   },
   {
     id: 98,
@@ -236,12 +236,12 @@ const portfolioItems: PortfolioItem[] = [
   },
   {
     id: 103,
-    src: cldImg("mg7Preview"),
+    src: cldImg("mg1Preview"),
     alt: "Motion Graphics",
     category: "motion graphics",
     title: "Golden Hour",
     type: "video",
-    videoSrc: cldVideo("mg7.mp4"),
+    videoSrc: cldVideo("mg1.mp4"),
   },
   {
     id: 104,
@@ -653,11 +653,11 @@ const PortfolioGridItem = ({ item, index, onClick, spanClass = "" }: PortfolioGr
       </div>
 
       {/* Hover overlay */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end p-5 rounded-lg">
+      {/* <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end p-5 rounded-lg">
         <div className="translate-y-3 group-hover:translate-y-0 transition-transform duration-500">
           <h3 className="font-display text-lg text-white font-bold">{item.title}</h3>
         </div>
-      </div>
+      </div> */}
 
       {/* Video play icon */}
       {item.type === "video" && (
