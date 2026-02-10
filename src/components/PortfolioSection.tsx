@@ -4,7 +4,7 @@ import { Play } from "lucide-react";
 import AnimatedText from "./AnimatedText";
 import FadeIn from "./FadeIn";
 import Lightbox from "./Lightbox";
-import { useImageLazy, incrementProgress } from "@/hooks/useMediaLoader";
+import { useImageLazy } from "@/hooks/useMediaLoader";
 
 const categories = [
   "ai work",
@@ -279,12 +279,7 @@ interface PortfolioGridItemProps {
 const PortfolioGridItem = ({ item, index, onClick }: PortfolioGridItemProps) => {
   const animRef = useRef(null);
   const isInView = useInView(animRef, { once: true, margin: "-50px" });
-  const { ref: lazyRef, inView, loaded, onLoad } = useImageLazy(item.src);
-
-  const handleLoad = () => {
-    onLoad();
-    incrementProgress();
-  };
+  const { ref: lazyRef, shouldRender, loaded, onLoad } = useImageLazy(item.src);
 
   return (
     <motion.div
@@ -299,7 +294,7 @@ const PortfolioGridItem = ({ item, index, onClick }: PortfolioGridItemProps) => 
       <div ref={lazyRef} className="w-full h-full">
         {!loaded && <SkeletonCard />}
 
-        {inView && (
+        {shouldRender && (
           <img
             src={item.src}
             alt={item.alt}
@@ -308,7 +303,7 @@ const PortfolioGridItem = ({ item, index, onClick }: PortfolioGridItemProps) => 
             }`}
             loading="lazy"
             decoding="async"
-            onLoad={handleLoad}
+            onLoad={onLoad}
           />
         )}
       </div>
