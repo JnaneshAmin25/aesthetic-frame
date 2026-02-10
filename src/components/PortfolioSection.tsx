@@ -22,7 +22,7 @@ const categories = [
   "photography",
 ] as const;
 
-type Category = typeof categories[number];
+type Category = (typeof categories)[number];
 
 interface PortfolioItem {
   id: number;
@@ -46,16 +46,82 @@ const portfolioItems: PortfolioItem[] = [
   { id: 9, src: cldImg("ai9"), alt: "AI artwork", category: "ai work", title: "Golden Hour", type: "photo" },
   { id: 10, src: cldImg("ai10"), alt: "AI artwork", category: "ai work", title: "Golden Hour", type: "photo" },
   { id: 11, src: cldImg("ai11"), alt: "AI artwork", category: "ai work", title: "Golden Hour", type: "photo" },
-  { id: 12, src: cldImg("an1preview"), alt: "Animation", category: "animations", title: "Golden Hour", type: "video", videoSrc: cldVideo("an1.mp4") },
-  { id: 13, src: cldImg("an7preview"), alt: "Animation", category: "animations", title: "Golden Hour", type: "video", videoSrc: cldVideo("an7.mp4") },
-  { id: 14, src: cldImg("an8preview"), alt: "Animation", category: "animations", title: "Golden Hour", type: "video", videoSrc: cldVideo("an8.mp4") },
+  {
+    id: 12,
+    src: cldImg("an1preview"),
+    alt: "Animation",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("an1.mp4"),
+  },
+  {
+    id: 13,
+    src: cldImg("an7preview"),
+    alt: "Animation",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("an7.mp4"),
+  },
+  {
+    id: 14,
+    src: cldImg("an8preview"),
+    alt: "Animation",
+    category: "animations",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("an8.mp4"),
+  },
   { id: 15, src: cldImg("card1"), alt: "Card design", category: "visiting card", title: "Golden Hour", type: "photo" },
-  { id: 16, src: cldImg("digital1"), alt: "Digital art", category: "digital arts", title: "Golden Hour", type: "photo" },
-  { id: 17, src: cldImg("digital2"), alt: "Digital art", category: "digital arts", title: "Golden Hour", type: "photo" },
-  { id: 18, src: cldImg("digital3"), alt: "Digital art", category: "digital arts", title: "Golden Hour", type: "photo" },
-  { id: 19, src: cldImg("digital4"), alt: "Digital art", category: "digital arts", title: "Golden Hour", type: "photo" },
-  { id: 20, src: cldImg("digital5"), alt: "Digital art", category: "digital arts", title: "Golden Hour", type: "photo" },
-  { id: 21, src: cldImg("digital6"), alt: "Digital art", category: "digital arts", title: "Golden Hour", type: "photo" },
+  {
+    id: 16,
+    src: cldImg("digital1"),
+    alt: "Digital art",
+    category: "digital arts",
+    title: "Golden Hour",
+    type: "photo",
+  },
+  {
+    id: 17,
+    src: cldImg("digital2"),
+    alt: "Digital art",
+    category: "digital arts",
+    title: "Golden Hour",
+    type: "photo",
+  },
+  {
+    id: 18,
+    src: cldImg("digital3"),
+    alt: "Digital art",
+    category: "digital arts",
+    title: "Golden Hour",
+    type: "photo",
+  },
+  {
+    id: 19,
+    src: cldImg("digital4"),
+    alt: "Digital art",
+    category: "digital arts",
+    title: "Golden Hour",
+    type: "photo",
+  },
+  {
+    id: 20,
+    src: cldImg("digital5"),
+    alt: "Digital art",
+    category: "digital arts",
+    title: "Golden Hour",
+    type: "photo",
+  },
+  {
+    id: 21,
+    src: cldImg("digital6"),
+    alt: "Digital art",
+    category: "digital arts",
+    title: "Golden Hour",
+    type: "photo",
+  },
   { id: 22, src: cldImg("inv1"), alt: "Invitation", category: "invitations", title: "Golden Hour", type: "photo" },
   { id: 23, src: cldImg("inv2"), alt: "Invitation", category: "invitations", title: "Golden Hour", type: "photo" },
   { id: 24, src: cldImg("inv3"), alt: "Invitation", category: "invitations", title: "Golden Hour", type: "photo" },
@@ -102,52 +168,324 @@ const portfolioItems: PortfolioItem[] = [
   { id: 65, src: cldImg("p13"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
   { id: 66, src: cldImg("p12"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
   { id: 67, src: cldImg("p11"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
-  // { id: 68, src: cldImg("p9"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
+  { id: 68, src: cldImg("p9"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
   { id: 69, src: cldImg("p4"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
   { id: 70, src: cldImg("p5"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
   { id: 71, src: cldImg("p6"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
   { id: 72, src: cldImg("p8"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
   { id: 73, src: cldImg("p16"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
-  // { id: 74, src: cldImg("p14"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
+  { id: 74, src: cldImg("p14"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
   { id: 75, src: cldImg("p10"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
   { id: 76, src: cldImg("p2"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
   { id: 77, src: cldImg("p3"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
-  { id: 15, src: cldImg("card2"), alt: "Card design", category: "visiting card", title: "Golden Hour", type: "photo" },
-  { id: 15, src: cldImg("card3"), alt: "Card design", category: "visiting card", title: "Golden Hour", type: "photo" },
-  { id: 97, src: cldImg("mg1Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg1.mp4") },
-  { id: 98, src: cldImg("mg2Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg2.mp4") },
-  { id: 99, src: cldImg("mg3Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg3.mp4") },
-  { id: 100, src: cldImg("mg4Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg4.mp4") },
-  { id: 101, src: cldImg("mg5Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg5.mp4") },
-  { id: 102, src: cldImg("mg6Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg6.mp4") },
-  { id: 103, src: cldImg("mg7Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg7.mp4") },
-  { id: 104, src: cldImg("mg8Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg8.mp4") },
-  { id: 105, src: cldImg("mg9Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg9.mp4") },
-  { id: 106, src: cldImg("mg10Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg10.mp4") },
-  { id: 107, src: cldImg("mg11Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg11.mp4") },
-  { id: 108, src: cldImg("mg12Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg12.mp4") },
-  { id: 109, src: cldImg("mg13Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg13.mp4") },
-  { id: 110, src: cldImg("mg14Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg14.mp4") },
-  { id: 111, src: cldImg("mg15Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg15.mp4") },
-  { id: 112, src: cldImg("mg17Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg17.mp4") },
-  { id: 113, src: cldImg("mg18Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg18.mp4") },
-  { id: 114, src: cldImg("vd1Preview"), alt: "Motion Graphics", category: "videos", title: "Golden Hour", type: "video", videoSrc: cldVideo("vd1.mp4") },
-  { id: 115, src: cldImg("vd9Preview"), alt: "Motion Graphics", category: "videos", title: "Golden Hour", type: "video", videoSrc: cldVideo("vd9.mp4") },
-  { id: 116, src: cldImg("vd8Preview"), alt: "Motion Graphics", category: "videos", title: "Golden Hour", type: "video", videoSrc: cldVideo("vd8.mp4") },
-  { id: 117, src: cldImg("vd3Preview"), alt: "Motion Graphics", category: "videos", title: "Golden Hour", type: "video", videoSrc: cldVideo("vd3.mp4") },
-  { id: 118, src: cldImg("vd7Preview"), alt: "Motion Graphics", category: "videos", title: "Golden Hour", type: "video", videoSrc: cldVideo("vd7.mp4") },
-  { id: 119, src: cldImg("vd6Preview"), alt: "Motion Graphics", category: "videos", title: "Golden Hour", type: "video", videoSrc: cldVideo("vd6.mp4") },
-  { id: 120, src: cldImg("vd4Preview"), alt: "Motion Graphics", category: "videos", title: "Golden Hour", type: "video", videoSrc: cldVideo("vd4.mp4") },
-  { id: 121, src: cldImg("vd2Preview"), alt: "Motion Graphics", category: "videos", title: "Golden Hour", type: "video", videoSrc: cldVideo("vd2.mp4") },
-  { id: 122, src: cldImg("br1Preview"), alt: "Motion Graphics", category: "brand", title: "Golden Hour", type: "video", videoSrc: cldVideo("br1.mp4") },
-  { id: 123, src: cldImg("br2Preview"), alt: "Motion Graphics", category: "brand", title: "Golden Hour", type: "video", videoSrc: cldVideo("br2.mp4") },
-  { id: 124, src: cldImg("br3Preview"), alt: "Motion Graphics", category: "brand", title: "Golden Hour", type: "video", videoSrc: cldVideo("br3.mp4") },
-  { id: 125, src: cldImg("br4Preview"), alt: "Motion Graphics", category: "brand", title: "Golden Hour", type: "video", videoSrc: cldVideo("br4.mp4") },
-  { id: 126, src: cldImg("br5Preview"), alt: "Motion Graphics", category: "brand", title: "Golden Hour", type: "video", videoSrc: cldVideo("br5.mp4") },
-  { id: 127, src: cldImg("br6Preview"), alt: "Motion Graphics", category: "brand", title: "Golden Hour", type: "video", videoSrc: cldVideo("br6.mp4") },
-  { id: 128, src: cldImg("br7Preview"), alt: "Motion Graphics", category: "brand", title: "Golden Hour", type: "video", videoSrc: cldVideo("br7.mp4") },
-  { id: 129, src: cldImg("br8Preview"), alt: "Motion Graphics", category: "brand", title: "Golden Hour", type: "video", videoSrc: cldVideo("br8.mp4") },
-  { id: 130, src: cldImg("br9Preview"), alt: "Motion Graphics", category: "brand", title: "Golden Hour", type: "video", videoSrc: cldVideo("br9.mp4") },
+  { id: 78, src: cldImg("card2"), alt: "Card design", category: "visiting card", title: "Golden Hour", type: "photo" },
+  { id: 79, src: cldImg("card3"), alt: "Card design", category: "visiting card", title: "Golden Hour", type: "photo" },
+  {
+    id: 97,
+    src: cldImg("mg1Preview"),
+    alt: "Motion Graphics",
+    category: "motion graphics",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("mg1.mp4"),
+  },
+  {
+    id: 98,
+    src: cldImg("mg2Preview"),
+    alt: "Motion Graphics",
+    category: "motion graphics",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("mg2.mp4"),
+  },
+  {
+    id: 99,
+    src: cldImg("mg3Preview"),
+    alt: "Motion Graphics",
+    category: "motion graphics",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("mg3.mp4"),
+  },
+  {
+    id: 100,
+    src: cldImg("mg4Preview"),
+    alt: "Motion Graphics",
+    category: "motion graphics",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("mg4.mp4"),
+  },
+  {
+    id: 101,
+    src: cldImg("mg5Preview"),
+    alt: "Motion Graphics",
+    category: "motion graphics",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("mg5.mp4"),
+  },
+  {
+    id: 102,
+    src: cldImg("mg6Preview"),
+    alt: "Motion Graphics",
+    category: "motion graphics",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("mg6.mp4"),
+  },
+  {
+    id: 103,
+    src: cldImg("mg7Preview"),
+    alt: "Motion Graphics",
+    category: "motion graphics",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("mg7.mp4"),
+  },
+  {
+    id: 104,
+    src: cldImg("mg8Preview"),
+    alt: "Motion Graphics",
+    category: "motion graphics",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("mg8.mp4"),
+  },
+  {
+    id: 105,
+    src: cldImg("mg9Preview"),
+    alt: "Motion Graphics",
+    category: "motion graphics",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("mg9.mp4"),
+  },
+  {
+    id: 106,
+    src: cldImg("mg10Preview"),
+    alt: "Motion Graphics",
+    category: "motion graphics",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("mg10.mp4"),
+  },
+  {
+    id: 107,
+    src: cldImg("mg11Preview"),
+    alt: "Motion Graphics",
+    category: "motion graphics",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("mg11.mp4"),
+  },
+  {
+    id: 108,
+    src: cldImg("mg12Preview"),
+    alt: "Motion Graphics",
+    category: "motion graphics",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("mg12.mp4"),
+  },
+  {
+    id: 109,
+    src: cldImg("mg13Preview"),
+    alt: "Motion Graphics",
+    category: "motion graphics",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("mg13.mp4"),
+  },
+  {
+    id: 110,
+    src: cldImg("mg14Preview"),
+    alt: "Motion Graphics",
+    category: "motion graphics",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("mg14.mp4"),
+  },
+  {
+    id: 111,
+    src: cldImg("mg15Preview"),
+    alt: "Motion Graphics",
+    category: "motion graphics",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("mg15.mp4"),
+  },
+  {
+    id: 112,
+    src: cldImg("mg17Preview"),
+    alt: "Motion Graphics",
+    category: "motion graphics",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("mg17.mp4"),
+  },
+  {
+    id: 113,
+    src: cldImg("mg18Preview"),
+    alt: "Motion Graphics",
+    category: "motion graphics",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("mg18.mp4"),
+  },
+  {
+    id: 114,
+    src: cldImg("vd1Preview"),
+    alt: "Motion Graphics",
+    category: "videos",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("vd1.mp4"),
+  },
+  {
+    id: 115,
+    src: cldImg("vd9Preview"),
+    alt: "Motion Graphics",
+    category: "videos",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("vd9.mp4"),
+  },
+  {
+    id: 116,
+    src: cldImg("vd8Preview"),
+    alt: "Motion Graphics",
+    category: "videos",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("vd8.mp4"),
+  },
+  {
+    id: 117,
+    src: cldImg("vd3Preview"),
+    alt: "Motion Graphics",
+    category: "videos",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("vd3.mp4"),
+  },
+  {
+    id: 118,
+    src: cldImg("vd7Preview"),
+    alt: "Motion Graphics",
+    category: "videos",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("vd7.mp4"),
+  },
+  {
+    id: 119,
+    src: cldImg("vd6Preview"),
+    alt: "Motion Graphics",
+    category: "videos",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("vd6.mp4"),
+  },
+  {
+    id: 120,
+    src: cldImg("vd4Preview"),
+    alt: "Motion Graphics",
+    category: "videos",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("vd4.mp4"),
+  },
+  {
+    id: 121,
+    src: cldImg("vd2Preview"),
+    alt: "Motion Graphics",
+    category: "videos",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("vd2.mp4"),
+  },
+  {
+    id: 122,
+    src: cldImg("br1Preview"),
+    alt: "Motion Graphics",
+    category: "brand",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("br1.mp4"),
+  },
+  {
+    id: 123,
+    src: cldImg("br2Preview"),
+    alt: "Motion Graphics",
+    category: "brand",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("br2.mp4"),
+  },
+  {
+    id: 124,
+    src: cldImg("br3Preview"),
+    alt: "Motion Graphics",
+    category: "brand",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("br3.mp4"),
+  },
+  {
+    id: 125,
+    src: cldImg("br4Preview"),
+    alt: "Motion Graphics",
+    category: "brand",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("br4.mp4"),
+  },
+  {
+    id: 126,
+    src: cldImg("br5Preview"),
+    alt: "Motion Graphics",
+    category: "brand",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("br5.mp4"),
+  },
+  {
+    id: 127,
+    src: cldImg("br6Preview"),
+    alt: "Motion Graphics",
+    category: "brand",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("br6.mp4"),
+  },
+  {
+    id: 128,
+    src: cldImg("br7Preview"),
+    alt: "Motion Graphics",
+    category: "brand",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("br7.mp4"),
+  },
+  {
+    id: 129,
+    src: cldImg("br8Preview"),
+    alt: "Motion Graphics",
+    category: "brand",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("br8.mp4"),
+  },
+  {
+    id: 130,
+    src: cldImg("br9Preview"),
+    alt: "Motion Graphics",
+    category: "brand",
+    title: "Golden Hour",
+    type: "video",
+    videoSrc: cldVideo("br9.mp4"),
+  },
 ];
 
 /* ─── Skeleton Placeholder ─── */
@@ -157,12 +495,14 @@ const SkeletonCard = () => (
       <div
         className="w-full h-full"
         style={{
-          background: "linear-gradient(135deg, rgba(79,4,183,0.08) 0%, rgba(255,89,0,0.06) 50%, rgba(79,4,183,0.08) 100%)",
+          background:
+            "linear-gradient(135deg, rgba(79,4,183,0.08) 0%, rgba(255,89,0,0.06) 50%, rgba(79,4,183,0.08) 100%)",
         }}
       />
     </div>
     {/* shimmer sweep */}
-    <div className="absolute inset-0 -translate-x-full animate-[shimmer_1.8s_infinite]"
+    <div
+      className="absolute inset-0 -translate-x-full animate-[shimmer_1.8s_infinite]"
       style={{
         background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent)",
       }}
@@ -189,7 +529,7 @@ const PortfolioSection = () => {
     setLightbox({
       isOpen: true,
       type: item.type,
-      src: item.type === "video" ? (item.videoSrc || "") : item.src,
+      src: item.type === "video" ? item.videoSrc || "" : item.src,
       alt: item.alt,
     });
   };
@@ -198,7 +538,7 @@ const PortfolioSection = () => {
     <>
       <section id="portfolio" ref={sectionRef} className="section-padding section-spacing relative overflow-hidden">
         {/* Section header */}
-        <div className="max-w-7xl mx-auto mb-8 md:mb-12">
+        <div className="max-w-7xl mx-auto mb-16 md:mb-24">
           <div className="flex flex-col gap-8">
             <div>
               <FadeIn>
@@ -224,18 +564,15 @@ const PortfolioSection = () => {
                       className={`flex-shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-[11px] tracking-[0.18em] uppercase font-body font-medium transition-all duration-300
                         ${filter === cat ? "text-white shadow-lg" : "text-muted-foreground hover:text-foreground"}
                       `}
-                      style={
-                        filter === cat
-                          ? { background: "linear-gradient(135deg, #4F04B7, #FF5900)" }
-                          : {}
-                      }
+                      style={filter === cat ? { background: "linear-gradient(135deg, #4F04B7, #FF5900)" } : {}}
                     >
                       {cat}
                     </button>
                   ))}
                 </div>
               </div>
-              <div className="absolute -bottom-5 left-0 w-full h-px"
+              <div
+                className="absolute -bottom-5 left-0 w-full h-px"
                 style={{ background: "linear-gradient(90deg, transparent, #4F04B7, #FF5900, transparent)" }}
               />
             </FadeIn>
@@ -244,16 +581,21 @@ const PortfolioSection = () => {
 
         {/* Bento Grid */}
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 auto-rows-[180px] sm:auto-rows-[200px] md:auto-rows-[240px] gap-2 md:gap-3">
             <AnimatePresence mode="popLayout">
-              {filteredItems.map((item, index) => (
-                <PortfolioGridItem
-                  key={item.id}
-                  item={item}
-                  index={index}
-                  onClick={() => openLightbox(item)}
-                />
-              ))}
+              {filteredItems.map((item, index) => {
+                const pattern = index % 6;
+                const spanClass = pattern === 0 ? "col-span-2 row-span-2" : pattern === 3 ? "col-span-2" : "";
+                return (
+                  <PortfolioGridItem
+                    key={item.id}
+                    item={item}
+                    index={index}
+                    onClick={() => openLightbox(item)}
+                    spanClass={spanClass}
+                  />
+                );
+              })}
             </AnimatePresence>
           </div>
         </div>
@@ -275,9 +617,10 @@ interface PortfolioGridItemProps {
   item: PortfolioItem;
   index: number;
   onClick: () => void;
+  spanClass?: string;
 }
 
-const PortfolioGridItem = ({ item, index, onClick }: PortfolioGridItemProps) => {
+const PortfolioGridItem = ({ item, index, onClick, spanClass = "" }: PortfolioGridItemProps) => {
   const animRef = useRef(null);
   const isInView = useInView(animRef, { once: true, margin: "-50px" });
   const { ref: lazyRef, shouldRender, loaded, onLoad } = useImageLazy(item.src);
@@ -289,7 +632,7 @@ const PortfolioGridItem = ({ item, index, onClick }: PortfolioGridItemProps) => 
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.7, delay: index * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className={`group relative aspect-[4/3] rounded-lg cursor-pointer overflow-hidden`}
+      className={`group relative rounded-lg cursor-pointer overflow-hidden ${spanClass}`}
       onClick={onClick}
     >
       <div ref={lazyRef} className="w-full h-full">
@@ -312,9 +655,7 @@ const PortfolioGridItem = ({ item, index, onClick }: PortfolioGridItemProps) => 
       {/* Hover overlay */}
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end p-5 rounded-lg">
         <div className="translate-y-3 group-hover:translate-y-0 transition-transform duration-500">
-          <h3 className="font-display text-lg text-white font-bold">
-            {item.title}
-          </h3>
+          <h3 className="font-display text-lg text-white font-bold">{item.title}</h3>
         </div>
       </div>
 
