@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 
 const CACHE_KEY = "portfolio_loaded_media";
-const CACHE_EXPIRY = 24 * 60 * 60 * 1000; // 24 hours
+const CACHE_EXPIRY = 7 * 24 * 60 * 60 * 1000; // 7 days
 
 interface CacheEntry {
   urls: string[];
@@ -28,7 +28,7 @@ function addToCache(url: string) {
     const cache = getCache();
     cache.add(url);
     const entry: CacheEntry = {
-      urls: Array.from(cache).slice(-200), // keep last 200
+      urls: Array.from(cache).slice(-500),
       timestamp: Date.now(),
     };
     localStorage.setItem(CACHE_KEY, JSON.stringify(entry));
@@ -39,60 +39,40 @@ function addToCache(url: string) {
 
 export function useImageLazy(src: string) {
   const cache = useRef(getCache());
-  const [loaded, setLoaded] = useState(cache.current.has(src));
-  const [inView, setInView] = useState(false);
+  const alreadyCached = cache.current.has(src);
+  // Once loaded, NEVER go back to false
+  const [loaded, setLoaded] = useState(alreadyCached);
+  const [shouldRender, setShouldRender] = useState(alreadyCached);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // If already cached, skip observer entirely
+    if (alreadyCached) {
+      setShouldRender(true);
+      return;
+    }
+
     const el = ref.current;
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setInView(true);
+          setShouldRender(true);
           observer.disconnect();
         }
       },
-      { rootMargin: "200px" }
+      { rootMargin: "400px" } // start loading 400px before visible
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [alreadyCached]);
 
   const onLoad = useCallback(() => {
     setLoaded(true);
     addToCache(src);
   }, [src]);
 
-  return { ref, inView: inView || loaded, loaded, onLoad };
-}
-
-// Global progress tracker
-let listeners: Array<(p: number) => void> = [];
-let totalItems = 0;
-let loadedItems = 0;
-
-export function resetProgress(total: number) {
-  totalItems = total;
-  loadedItems = 0;
-  listeners.forEach((fn) => fn(0));
-}
-
-export function incrementProgress() {
-  loadedItems = Math.min(loadedItems + 1, totalItems);
-  const pct = totalItems > 0 ? Math.round((loadedItems / totalItems) * 100) : 100;
-  listeners.forEach((fn) => fn(pct));
-}
-
-export function useLoadingProgress() {
-  const [progress, setProgress] = useState(100);
-
-  useEffect(() => {
-    listeners.push(setProgress);
-    return () => {
-      listeners = listeners.filter((fn) => fn !== setProgress);
-    };
-  }, []);
-
-  return progress;
+  // shouldRender: true once in view OR cached — never resets
+  // loaded: true once img fires onLoad — never resets
+  return { ref, shouldRender, loaded, onLoad };
 }
