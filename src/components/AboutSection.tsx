@@ -3,7 +3,6 @@ import FadeIn from "./FadeIn";
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import aboutPortrait from "@/assets/about-portrait.jpg";
 
 const AboutSection = () => {
   const lineRef = useRef(null);
@@ -47,7 +46,7 @@ const AboutSection = () => {
           <FadeIn className="md:col-span-4" delay={0.2}>
             <div className="relative overflow-hidden aspect-[3/4] rounded-lg">
               <img
-                src="https://res.cloudinary.com/dnxxu7u4m/image/upload/f_auto,q_auto/AboutSuveeraImage"
+                src="https://res.cloudinary.com/dnxxu7u4m/image/upload/v1770725942/SH_Image.webp"
                 alt="Suveera Harikrishnan - Videographer and Photographer"
                 className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
                 loading="lazy"

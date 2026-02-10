@@ -28,9 +28,9 @@ const Footer = () => {
             <div>
               <span className="editorial-label block mb-2">Social</span>
               <div className="flex gap-4">
-                <a href="#" className="text-sm font-body hover:text-accent transition-colors">Instagram</a>
-                <a href="#" className="text-sm font-body hover:text-accent transition-colors">YouTube</a>
-                <a href="#" className="text-sm font-body hover:text-accent transition-colors">Behance</a>
+                <a href="https://www.instagram.com/_they_call_me_suvi_?igsh=cGtka2Y1dG9zdHhs" target="_blank" className="text-sm font-body hover:text-accent transition-colors">Instagram</a>
+                <a href="https://www.linkedin.com/in/suveera-harikrishnan-3a9904375/" target="_blank" className="text-sm font-body hover:text-accent transition-colors">LinkedIn</a>
+                <a href="https://www.behance.net/suveerarao1" target="_blank" className="text-sm font-body hover:text-accent transition-colors">Behance</a>
               </div>
             </div>
           </FadeIn>

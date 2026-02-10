@@ -8,18 +8,18 @@ import { useImageLazy } from "@/hooks/useMediaLoader";
 import { cldImg, cldVideo, cldVideoThumb } from "@/lib/cloudinary";
 
 const categories = [
-  "photography",
-  "animations",
   "motion graphics",
-  "videos",
-  "logos",
-  "digital arts",
+  "animations",
   "posters",
-  "invitations",
-  "brand",
-  "cards",
   "poster frame",
+  "logos",
+  "invitations",
+  "visiting card",
+  "digital arts",
   "ai work",
+  "videos",
+  "brand",
+  "photography",
 ] as const;
 
 type Category = typeof categories[number];
@@ -49,7 +49,7 @@ const portfolioItems: PortfolioItem[] = [
   { id: 12, src: cldImg("an1preview"), alt: "Animation", category: "animations", title: "Golden Hour", type: "video", videoSrc: cldVideo("an1.mp4") },
   { id: 13, src: cldImg("an7preview"), alt: "Animation", category: "animations", title: "Golden Hour", type: "video", videoSrc: cldVideo("an7.mp4") },
   { id: 14, src: cldImg("an8preview"), alt: "Animation", category: "animations", title: "Golden Hour", type: "video", videoSrc: cldVideo("an8.mp4") },
-  { id: 15, src: cldImg("card1"), alt: "Card design", category: "cards", title: "Golden Hour", type: "photo" },
+  { id: 15, src: cldImg("card1"), alt: "Card design", category: "visiting card", title: "Golden Hour", type: "photo" },
   { id: 16, src: cldImg("digital1"), alt: "Digital art", category: "digital arts", title: "Golden Hour", type: "photo" },
   { id: 17, src: cldImg("digital2"), alt: "Digital art", category: "digital arts", title: "Golden Hour", type: "photo" },
   { id: 18, src: cldImg("digital3"), alt: "Digital art", category: "digital arts", title: "Golden Hour", type: "photo" },
@@ -112,6 +112,8 @@ const portfolioItems: PortfolioItem[] = [
   { id: 75, src: cldImg("p10"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
   { id: 76, src: cldImg("p2"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
   { id: 77, src: cldImg("p3"), alt: "Poster", category: "posters", title: "Golden Hour", type: "photo" },
+  { id: 15, src: cldImg("card2"), alt: "Card design", category: "visiting card", title: "Golden Hour", type: "photo" },
+  { id: 15, src: cldImg("card3"), alt: "Card design", category: "visiting card", title: "Golden Hour", type: "photo" },
   { id: 97, src: cldImg("mg1Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg1.mp4") },
   { id: 98, src: cldImg("mg2Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg2.mp4") },
   { id: 99, src: cldImg("mg3Preview"), alt: "Motion Graphics", category: "motion graphics", title: "Golden Hour", type: "video", videoSrc: cldVideo("mg3.mp4") },

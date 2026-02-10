@@ -47,7 +47,7 @@ const ContactSection = () => {
 
             <FadeIn delay={0.3}>
               <p className="text-sm text-muted-foreground leading-relaxed mb-10 max-w-sm">
-                Whether it's event coverage, a brand shoot, or a cinematic project — I'd love to hear about your vision. Let's turn it into something extraordinary.
+                Whether it's event coverage, a brand shoot, or a cinematic project. I'd love to hear about your vision. Let's turn it into something extraordinary.
               </p>
             </FadeIn>
 

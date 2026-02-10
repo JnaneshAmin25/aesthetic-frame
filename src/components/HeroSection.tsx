@@ -1,12 +1,14 @@
 import { motion } from "framer-motion";
 import AnimatedText from "./AnimatedText";
 import FadeIn from "./FadeIn";
-import cartoonAvatar from "@/assets/cartoon-avatar.png";
+import cartoonAvatar from "@/assets/HeroImage.webp";
 import OrbitIcons from "./ui/OrbitIcons";
+import { useRef } from "react";
 
 const HeroSection = () => {
+  const avatarRef = useRef<HTMLDivElement>(null);
   return (
-    <header className="relative min-h-dvh flex flex-col justify-center section-padding pt-24 overflow-hidden">
+    <header className="relative min-h-screen h-screen flex flex-col justify-center section-padding pt-24 overflow-hidden">
       {/* Background dark with subtle gradient */}
       <div className="absolute inset-0 z-0 bg-background">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(79,4,183,0.08)_0%,_transparent_50%)]" />
@@ -36,7 +38,7 @@ const HeroSection = () => {
             {/* Subtitle  */}
             <FadeIn delay={1}>
               <p className="max-w-md text-sm md:text-base text-muted-foreground leading-relaxed font-body">
-                Creative and detail-oriented freelance videographer, photographer, and video editor with hands-on experience in shooting, editing, and post-production.
+                Creative and detail-oriented freelance video editor, videographer and photographer with hands-on experience in shooting, editing, and post-production.
               </p>
             </FadeIn>
 
@@ -76,31 +78,22 @@ const HeroSection = () => {
           </div>
 
           {/* Right */}
-          <FadeIn delay={0.6} direction="right" className="relative flex justify-center lg:justify-end">
-            <div className=" relative w-[280px] sm:w-[340px] md:w-[420px] lg:w-[520px] xl:w-[620px] aspect-square">
-              {/* Rings + Icons */}
-              <OrbitIcons />
+          <FadeIn delay={0.6} direction="right" className="relative flex justify-center lg:justify-end h-full">
+        <div
+          ref={avatarRef}
+          className="relative w-[280px] sm:w-[340px] md:w-[420px] lg:w-[520px] xl:w-[620px] aspect-square"
+        >
+              <OrbitIcons containerRef={avatarRef} />
+              
+              {/* Glow */} <div className="absolute inset-0 -z-10"> <div className="w-full h-full rounded-full" style={{ background: "radial-gradient(circle, rgba(79,4,183,0.35) 0%, rgba(255,89,0,0.25) 40%, transparent 70%)", filter: "blur(80px)", }} /> </div>
 
-              {/* Glow */}
-              <div className="absolute inset-0 -z-10">
-                <div
-                  className="w-full h-full rounded-full"
-                  style={{
-                    background:
-                      "radial-gradient(circle, rgba(79,4,183,0.35) 0%, rgba(255,89,0,0.25) 40%, transparent 70%)",
-                    filter: "blur(80px)",
-                  }}
-                />
-              </div>
-
-              {/* Avatar */}
-              <motion.img
-                src={cartoonAvatar}
-                alt="Suveera Harikrishnan"
-                className="relative mt-20 z-10 w-full h-auto drop-shadow-2xl"
-              />
-            </div>
-          </FadeIn>
+          <motion.img
+            src={cartoonAvatar}
+            alt="Suveera Harikrishnan"
+            className="relative md:mt-20 z-10 w-full h-auto drop-shadow-2xl"
+          />
+        </div>
+      </FadeIn>
         </div>
       </div>
     </header>
