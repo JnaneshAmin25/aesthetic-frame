@@ -64,7 +64,7 @@ const AboutSection = () => {
             <div>
               <FadeIn delay={0.3}>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-8 max-w-sm">
-                  Creative and detail-oriented freelance videographer, photographer, and video editor with hands-on experience in shooting, editing, and post-production.
+                  Creative and detail-oriented Video Editor, Videographer, and Photographer with hands-on experience in end-to-end production from concept development and shooting to editing and post-production. 
                 </p>
               </FadeIn>
 

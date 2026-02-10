@@ -38,7 +38,7 @@ const HeroSection = () => {
             {/* Subtitle  */}
             <FadeIn delay={1}>
               <p className="max-w-md text-sm md:text-base text-muted-foreground leading-relaxed font-body">
-                Creative and detail-oriented freelance video editor, videographer and photographer with hands-on experience in shooting, editing, and post-production.
+                Creative Video Editor and Visual Content Creator experienced in end-to-end production, proficient in Adobe Creative Suite and delivering high-quality content aligned with business goals.
               </p>
             </FadeIn>
 
