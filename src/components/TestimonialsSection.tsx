@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import AnimatedText from "./AnimatedText";
@@ -20,14 +20,20 @@ const testimonials: Testimonial[] = [
   },
   {
     id: 2,
-    text: "We had a wonderful experience with Suveera from past 3 events for photography and event management. The entire process, from planning to execution was handled with great professionalism and attention to detail.\n\nThe photography was exceptional, capturing moments naturally and beautifully, and the event management was smooth and well organised, making everything stress free for us.\n\nWhat really stood out was the dedication, creativity, and willingness to go the extra mile to ensure everything turned out perfectly. We would highly recommend him to anyone looking for quality photography and reliable event management.",
-    name: "M Sachin Kumar",
+    text: "One of the best works ever seen. Your photographs look soo aesthetic and classy and no comments about the videography and editing, ufff!! One of best colour grading brooo What talented you are!! Keep up your passion and keep it up forever LOVE IT THOU ❤️",
+    name: "Harivittal kodanchar",
     role: "Client",
   },
   {
     id: 3,
-    text: "We had a wonderful experience with Suveera from past 3 events for photography and event management. The entire process, from planning to execution was handled with great professionalism and attention to detail.\n\nThe photography was exceptional, capturing moments naturally and beautifully, and the event management was smooth and well organised, making everything stress free for us.\n\nWhat really stood out was the dedication, creativity, and willingness to go the extra mile to ensure everything turned out perfectly. We would highly recommend him to anyone looking for quality photography and reliable event management.",
-    name: "M Sachin Kumar",
+    text: "Suveera has been my go-to designer for the past two years. His eye for detail, refined design aesthetics, and commitment to timely delivery make him a pleasure to work with. I would recommend him without hesitation for all types of design projects.",
+    name: "Vijaykrishna Acharya",
+    role: "Client",
+  },
+  {
+    id: 4,
+    text: "We had Suvira as the photographer for my sister’s baby shower, and it was truly a wonderful experience. He captured every moment so beautifully and naturally - each photo reflects genuine emotions and joy. His editing is clean and elegant, and he delivered all the pictures on time with great professionalism. Beyond photography, he was very supportive during the event and made everyone feel comfortable, which helped us enjoy the occasion even more. My sister and our entire family absolutely loved his work. Thank you, Suvira, for preserving our special memories so perfectly. Highly recommended! 📸",
+    name: "Ramya deshapande",
     role: "Client",
   },
 ];
@@ -37,14 +43,24 @@ const TEXT_LIMIT = 180;
 const TestimonialsSection = () => {
   const [index, setIndex] = useState(0);
   const [expanded, setExpanded] = useState<Record<number, boolean>>({});
+  const [cardsPerView, setCardsPerView] = useState(2);
 
-  const visibleCards = 2; // desktop
-  const totalPages = Math.ceil(testimonials.length / visibleCards);
+  // Responsive cards per view
+  useEffect(() => {
+    const updateCards = () => {
+      setCardsPerView(window.innerWidth < 768 ? 1 : 2);
+    };
+    updateCards();
+    window.addEventListener("resize", updateCards);
+    return () => window.removeEventListener("resize", updateCards);
+  }, []);
+
+  const totalPages = Math.ceil(testimonials.length / cardsPerView);
 
   const currentCards = useMemo(() => {
-    const start = index * visibleCards;
-    return testimonials.slice(start, start + visibleCards);
-  }, [index]);
+    const start = index * cardsPerView;
+    return testimonials.slice(start, start + cardsPerView);
+  }, [index, cardsPerView]);
 
   const next = () => setIndex((prev) => (prev + 1) % totalPages);
   const prev = () => setIndex((prev) => (prev - 1 + totalPages) % totalPages);
@@ -85,8 +101,10 @@ const TestimonialsSection = () => {
               initial={{ opacity: 0, x: 80 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -80 }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
-              className="grid grid-cols-1 md:grid-cols-2 gap-8"
+              transition={{ duration: 0.45, ease: "easeOut" }}
+              className={`grid gap-8 ${
+                cardsPerView === 1 ? "grid-cols-1" : "grid-cols-1 md:grid-cols-2"
+              }`}
             >
               {currentCards.map((t) => {
                 const isExpanded = expanded[t.id];
@@ -138,6 +156,7 @@ const TestimonialsSection = () => {
               <button
                 onClick={prev}
                 className="absolute -left-4 md:-left-8 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-border/60 bg-card/70 backdrop-blur-sm flex items-center justify-center text-muted-foreground hover:text-foreground transition"
+                aria-label="Previous testimonials"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -145,6 +164,7 @@ const TestimonialsSection = () => {
               <button
                 onClick={next}
                 className="absolute -right-4 md:-right-8 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-border/60 bg-card/70 backdrop-blur-sm flex items-center justify-center text-muted-foreground hover:text-foreground transition"
+                aria-label="Next testimonials"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>

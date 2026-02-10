@@ -8,7 +8,7 @@ import { useRef } from "react";
 const HeroSection = () => {
   const avatarRef = useRef<HTMLDivElement>(null);
   return (
-    <header className="relative min-h-screen h-screen flex flex-col justify-center section-padding pt-24 overflow-hidden">
+    <header className="relative min-h-screen flex flex-col justify-center section-padding pt-24 overflow-hidden">
       {/* Background dark with subtle gradient */}
       <div className="absolute inset-0 z-0 bg-background">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(79,4,183,0.08)_0%,_transparent_50%)]" />
