@@ -61,8 +61,8 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <span className="editorial-label block mb-1">Email</span>
-                  <a href="mailto:suveerah04@gmail.com" className="text-sm font-body hover:text-accent transition-colors">
-                    suveerah04@gmail.com
+                  <a href="mailto:suveerah007@gmail.com" className="text-sm font-body hover:text-accent transition-colors">
+                    suveerah007@gmail.com
                   </a>
                 </div>
                 <div>
