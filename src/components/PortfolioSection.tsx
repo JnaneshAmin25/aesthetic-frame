@@ -242,18 +242,26 @@ const PortfolioSection = () => {
           </div>
         </div>
 
-        {/* Grid */}
+        {/* Bento Grid */}
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 auto-rows-[180px] sm:auto-rows-[200px] md:auto-rows-[240px] gap-2 md:gap-3">
             <AnimatePresence mode="popLayout">
-              {filteredItems.map((item, index) => (
-                <PortfolioGridItem
-                  key={item.id}
-                  item={item}
-                  index={index}
-                  onClick={() => openLightbox(item)}
-                />
-              ))}
+              {filteredItems.map((item, index) => {
+                const pattern = index % 6;
+                const spanClass =
+                  pattern === 0 ? "col-span-2 row-span-2" :
+                  pattern === 3 ? "col-span-2" :
+                  "";
+                return (
+                  <PortfolioGridItem
+                    key={item.id}
+                    item={item}
+                    index={index}
+                    onClick={() => openLightbox(item)}
+                    spanClass={spanClass}
+                  />
+                );
+              })}
             </AnimatePresence>
           </div>
         </div>
@@ -275,9 +283,10 @@ interface PortfolioGridItemProps {
   item: PortfolioItem;
   index: number;
   onClick: () => void;
+  spanClass?: string;
 }
 
-const PortfolioGridItem = ({ item, index, onClick }: PortfolioGridItemProps) => {
+const PortfolioGridItem = ({ item, index, onClick, spanClass = "" }: PortfolioGridItemProps) => {
   const animRef = useRef(null);
   const isInView = useInView(animRef, { once: true, margin: "-50px" });
   const { ref: lazyRef, shouldRender, loaded, onLoad } = useImageLazy(item.src);
@@ -289,7 +298,7 @@ const PortfolioGridItem = ({ item, index, onClick }: PortfolioGridItemProps) => 
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.7, delay: index * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className="group relative aspect-[4/3] rounded-lg cursor-pointer overflow-hidden"
+      className={`group relative rounded-lg cursor-pointer overflow-hidden ${spanClass}`}
       onClick={onClick}
     >
       <div ref={lazyRef} className="w-full h-full">
