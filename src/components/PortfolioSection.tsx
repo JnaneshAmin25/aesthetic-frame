@@ -245,13 +245,16 @@ const PortfolioSection = () => {
         {/* Bento Grid */}
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 auto-rows-[180px] sm:auto-rows-[200px] md:auto-rows-[240px] gap-2 md:gap-3">
-            <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="popLayout">
               {filteredItems.map((item, index) => {
-                const pattern = index % 6;
-                const spanClass =
-                  pattern === 0 ? "col-span-2 row-span-2" :
-                  pattern === 3 ? "col-span-2" :
-                  "";
+                let spanClass = "";
+                if (filteredItems.length > 4) {
+                  const pattern = index % 6;
+                  spanClass =
+                    pattern === 0 ? "col-span-2 row-span-2" :
+                    pattern === 3 ? "col-span-2" :
+                    "";
+                }
                 return (
                   <PortfolioGridItem
                     key={item.id}
