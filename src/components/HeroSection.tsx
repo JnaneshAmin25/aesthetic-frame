@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import AnimatedText from "./AnimatedText";
 import FadeIn from "./FadeIn";
-import cartoonAvatar from "@/assets/HeroImage.webp";
+import cartoonAvatar from "@/assets/heroImage.webp";
 import OrbitIcons from "./ui/OrbitIcons";
 import { useRef } from "react";
 
