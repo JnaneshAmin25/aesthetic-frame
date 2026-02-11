@@ -124,7 +124,6 @@ const TestimonialsSection = () => {
 
                 {/* Divider */}
                 <div className="my-6 h-px w-full bg-gradient-to-r from-transparent via-border to-transparent" />
-
                 {/* Author */}
                 <div>
                   <p className="font-display font-semibold text-lg text-white">
