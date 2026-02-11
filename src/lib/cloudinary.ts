@@ -22,7 +22,7 @@ export function cldImg(
  * @param path  – public-id path, e.g. "Home/images/Portfolio/motiongraphics/mg1"
  */
 export function cldVideo(path: string): string {
-  return `${BASE}/video/upload/q_auto/${path}`;
+  return `${BASE}/video/upload/q_auto,a_auto/${path}`;
 }
 
 /**
