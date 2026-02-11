@@ -8,9 +8,10 @@ interface LightboxProps {
   type: "photo" | "video";
   src: string;
   alt?: string;
+  orientation?: "landscape" | "portrait";
 }
 
-const Lightbox = ({ isOpen, onClose, type, src, alt = "" }: LightboxProps) => {
+const Lightbox = ({ isOpen, onClose, type, src, alt = "", orientation }: LightboxProps) => {
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -56,7 +57,7 @@ const Lightbox = ({ isOpen, onClose, type, src, alt = "" }: LightboxProps) => {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="relative max-w-[90vw] max-h-[90vh]"
+            className={`relative ${orientation === "landscape" ? "w-[90vw] max-w-[1400px]" : "max-w-[90vw]"} max-h-[90vh]`}
             onClick={(e) => e.stopPropagation()}
           >
             {type === "photo" ? (
@@ -70,7 +71,7 @@ const Lightbox = ({ isOpen, onClose, type, src, alt = "" }: LightboxProps) => {
                 src={src}
                 controls
                 autoPlay
-                className="max-w-full max-h-[90vh] rounded-sm"
+                className={`max-h-[90vh] rounded-sm ${orientation === "landscape" ? "w-full aspect-video" : "max-w-full"}`}
               >
                 Your browser does not support the video tag.
               </video>
