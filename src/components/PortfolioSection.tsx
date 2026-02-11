@@ -32,6 +32,7 @@ interface PortfolioItem {
   title: string;
   type: "photo" | "video";
   videoSrc?: string;
+  orientation?: "landscape" | "portrait";
 }
 
 const portfolioItems: PortfolioItem[] = [
@@ -387,6 +388,7 @@ const portfolioItems: PortfolioItem[] = [
     title: "Golden Hour",
     type: "video",
     videoSrc: cldVideo("vd6.mp4"),
+    orientation: "landscape",
   },
   {
     id: 120,
@@ -396,6 +398,7 @@ const portfolioItems: PortfolioItem[] = [
     title: "Golden Hour",
     type: "video",
     videoSrc: cldVideo("vd4.mp4"),
+    orientation: "landscape",
   },
   {
     id: 121,
@@ -405,6 +408,7 @@ const portfolioItems: PortfolioItem[] = [
     title: "Golden Hour",
     type: "video",
     videoSrc: cldVideo("vd2.mp4"),
+    orientation: "landscape",
   },
   {
     id: 122,
@@ -522,6 +526,7 @@ const portfolioItems: PortfolioItem[] = [
     title: "Golden Hour",
     type: "video",
     videoSrc: cldVideo("vd12.mp4"),
+    orientation: "landscape",
   },
   {
     id: 135,
@@ -746,8 +751,14 @@ const PortfolioSection = () => {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 auto-rows-[180px] sm:auto-rows-[200px] md:auto-rows-[240px] gap-2 md:gap-3">
             <AnimatePresence mode="popLayout">
               {filteredItems.map((item, index) => {
-                const pattern = index % 6;
-                const spanClass = pattern === 0 ? "col-span-2 row-span-2" : pattern === 3 ? "col-span-2" : "";
+                const isLandscape = item.orientation === "landscape";
+                let spanClass: string;
+                if (isLandscape) {
+                  spanClass = "col-span-2";
+                } else {
+                  const pattern = index % 6;
+                  spanClass = pattern === 0 ? "col-span-2 row-span-2" : pattern === 3 ? "col-span-2" : "";
+                }
                 return (
                   <PortfolioGridItem
                     key={item.id}
