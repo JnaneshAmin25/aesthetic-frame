@@ -127,7 +127,7 @@ const TestimonialsSection = () => {
 
                 {/* Author */}
                 <div>
-                  <p className="font-display font-semibold text-lg gradient-text">
+                  <p className="font-display font-semibold text-lg text-white">
                     {t.name}
                   </p>
                   <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground mt-1">
