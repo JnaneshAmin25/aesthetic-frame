@@ -705,6 +705,7 @@ const PortfolioSection = () => {
     type: "photo" | "video";
     src: string;
     alt: string;
+    orientation?: "landscape" | "portrait";
   }>({ isOpen: false, type: "photo", src: "", alt: "" });
 
   const [filter, setFilter] = useState<Category>("motion graphics");
@@ -719,6 +720,7 @@ const PortfolioSection = () => {
       type: item.type,
       src: item.type === "video" ? item.videoSrc || "" : item.src,
       alt: item.alt,
+      orientation: item.orientation,
     });
   };
 
@@ -780,6 +782,7 @@ const PortfolioSection = () => {
         type={lightbox.type}
         src={lightbox.src}
         alt={lightbox.alt}
+        orientation={lightbox.orientation}
       />
     </>
   );
