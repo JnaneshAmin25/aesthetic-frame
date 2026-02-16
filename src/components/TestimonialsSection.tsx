@@ -42,6 +42,18 @@ const testimonials: Testimonial[] = [
     name: "Shruthi Kiran",
     role: "",
   },
+  {
+    id: 6,
+    text: "I recently gave Suvira the work of designing an invitation, badges, and a banner. He created beautifully designed invitation cards, banners and badges that exceeded our expectations. He patiently listened to our ideas and made all the necessary modifications according to our taste, ensuring the final design was unique and perfect even before printing. His creativity, attention to detail and willingness to customize truly stand out. I highly recommend Suvira to anyone looking for unique, stylish and comfortable design services. All the best, Suvira!",
+    name: "Sampath S Acharya",
+    role: "Client",
+  },
+  {
+    id: 7,
+    text: "I have been working with Suveera for the past 5 years, and their photography and editing services have always been exceptional. Their work is consistently professional, creative, and delivered with great attention to detail. I truly appreciate their dedication and highly recommend them for outstanding quality and service. Suveera has been my trusted choice for photography and editing. Their work is wonderful, professional, and consistently exceeds expectations. Highly recommended!",
+    name: "Kiran U Bhat ",
+    role: "Client",
+  },
 ];
 
 const TEXT_LIMIT = 180;
