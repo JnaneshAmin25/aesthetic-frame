@@ -9,23 +9,30 @@ interface Experience {
   company: string;
   roles: string[];
   description?: string;
+  period?: string;
   current?: boolean;
 }
 
 const experiences: Experience[] = [
   {
+    company: "Bunjy, Chennai",
+    period: "April 2026 – Present",
+    roles: ["Video Editor"],
+    current: true,
+  },
+  {
     company: "Freelance Creative",
+    period: "Aug 2023 – March 2026",
     roles: [
       "Event coverage, product shoots, portraits & promotional videos",
       "Shot and edited videos for social media, YouTube & brand marketing",
       "End-to-end production: concept, shooting, editing & final delivery",
       "Created engaging reels, posters & motion graphics for digital platforms",
     ],
-    current: true,
   },
   {
     company: "Muktha Channel",
-    roles: ["Editing", "Freelance Videographer", "Control Room", "Photographer"],
+    roles: ["Editing", "Videographer", "Control Room", "Photographer"],
   },
   {
     company: "Kvench Responsibly",
@@ -119,6 +126,9 @@ const ExperienceSection = () => {
                         </span>
                       )}
                     </div>
+                    {exp.period && (
+                      <p className="-mt-2 mb-3 text-xs text-muted-foreground font-body">{exp.period}</p>
+                    )}
                     <ul className="space-y-2">
                       {exp.roles.map((role, i) => (
                         <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground font-body leading-relaxed">
